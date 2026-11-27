@@ -54,6 +54,14 @@ table{width:100%;border-collapse:collapse;font-size:14px;margin-top:8px}
 th,td{border-bottom:1px solid var(--line);padding:8px 6px;text-align:right}
 th{color:var(--mut);font-weight:700;background:#faf7f2}
 td.n{direction:ltr;text-align:right;font-variant-numeric:tabular-nums}
+.saved{display:flex;gap:10px;align-items:stretch}
+.saved .th{width:42%;flex-shrink:0;background:#fbfaf7;border:1px solid var(--line);border-radius:10px;padding:4px;display:flex;align-items:center}
+.saved .th svg{width:100%;height:auto;max-height:150px}
+.saved .info{flex:1;min-width:0;display:flex;flex-direction:column;gap:6px}
+.saved .nm{font-weight:800;font-size:15px}
+.saved .dt{font-size:12px;color:var(--mut)}
+.saved .sb{display:flex;gap:6px;margin-top:auto}.saved .sb .btn{flex:1;padding:8px 4px;font-size:13px}
+.savedok{font-size:13px;color:#2e7d4f;background:#e9f6ee;border:1px solid #c6e8d3;border-radius:10px;padding:7px 10px;margin-bottom:10px}
 .chosen-h{display:flex;align-items:center;gap:8px;font-size:18px;font-weight:800;color:#2e7d4f;margin-bottom:8px}
 .notes{font-size:13px;color:var(--mut);line-height:1.8;margin-top:10px;padding-right:18px}
 .two{display:grid;grid-template-columns:1fr;gap:10px}
@@ -77,6 +85,7 @@ td.n{direction:ltr;text-align:right;font-variant-numeric:tabular-nums}
 <nav class="tabs">
   <button class="on" data-tab="k">🍳 المطابخ</button>
   <button data-tab="d">👔 الدريسنج</button>
+  <button data-tab="s">📁 تصميماتي</button>
 </nav>
 <main>
 <!-- ================= KITCHEN ================= -->
@@ -130,6 +139,12 @@ td.n{direction:ltr;text-align:right;font-variant-numeric:tabular-nums}
   <div id="kRes" style="margin-top:14px"></div>
 </section>
 
+<!-- ================= SAVED ================= -->
+<section class="pane" id="pane-s">
+  <div class="sub" style="margin-bottom:10px">أي تصميم تدوس عليه "اختار ده" بيتحفظ هنا تلقائي على الجهاز ده.</div>
+  <div id="sList"></div>
+</section>
+
 <!-- ================= DRESSING ================= -->
 <section class="pane" id="pane-d">
   <div class="form">
@@ -166,7 +181,7 @@ td.n{direction:ltr;text-align:right;font-variant-numeric:tabular-nums}
 </main>
 
 <script>
-const VERSION = '1.4.2';
+const VERSION = '1.5.0';
 document.getElementById('ver').textContent = 'v' + VERSION;
 
 /* ---------- helpers ---------- */
@@ -302,7 +317,9 @@ function svgWrap(VW, VH, body) {
 document.querySelectorAll('.tabs button').forEach(b => b.onclick = () => {
   document.querySelectorAll('.tabs button').forEach(x => x.classList.toggle('on', x === b));
   document.querySelectorAll('.pane').forEach(p => p.classList.toggle('on', p.id === 'pane-' + b.dataset.tab));
+  if (b.dataset.tab === 's') renderSaved();
 });
+function goTab(t) { document.querySelector(`.tabs button[data-tab="${t}"]`).click(); }
 
 /* =====================================================
    KITCHEN
@@ -1334,7 +1351,7 @@ function dSummary(d) {
 const V = { k: { list: [], i: 0, view: 'in' }, d: { list: [], i: 0, view: 'in' } };
 const MSGS = ['بحلل المقاسات...', 'بوزّع الضلف والأدراج...', 'بجرّب ترتيبات مختلفة...', 'بجهّز الاختيارات...'];
 function runViewer(kind, list) {
-  const box = $('#' + kind + 'Res'); V[kind] = { list, i: 0, view: 'in' };
+  const box = $('#' + kind + 'Res'); V[kind] = { list, i: 0, view: 'in', fromSaved: false };
   box.innerHTML = `<div class="card loader"><div class="spin"></div><div id="${kind}Msg">${MSGS[0]}</div></div>`;
   box.scrollIntoView({ behavior: 'smooth', block: 'start' });
   let m = 0; const iv = setInterval(() => { m++; const el = $('#' + kind + 'Msg'); if (el && m < MSGS.length) el.textContent = MSGS[m]; }, 330);
@@ -1391,18 +1408,84 @@ function showChosen(kind) {
   if (kind === 'k') pics = `<div class="svgbox">${d.wrap ? drawWrapAll(d) : drawKitchen(d)}</div>`;
   else if (d.door === 'open') pics = `<div class="svgbox">${drawDressing(d, 'in').svg}</div>`;
   else pics = `<div class="two"><div><div class="cap">من جوه</div><div class="svgbox">${drawDressing(d, 'in').svg}</div></div><div><div class="cap">من بره</div><div class="svgbox">${drawDressing(d, 'out').svg}</div></div></div>`;
+  const ok = saveDesign(kind, d);
   box.innerHTML = `<div class="card">
-    <div class="chosen-h">✓ التصميم المختار (${st.i + 1})</div>
+    <div class="chosen-h">✓ ${d._sname ? d._sname : 'التصميم المختار (' + (st.i + 1) + ')'}</div>
+    <div class="savedok">${ok ? '💾 اتحفظ في "تصميماتي" — وأي تغيير في اللون أو المقابض بيتحفظ كمان' : '⚠️ ماقدرتش أحفظ على الجهاز ده (مساحة المتصفح مقفولة)'}</div>
     <div class="tags">${lab(d).map(t => `<span>${t}</span>`).join('')}</div>
     ${pics}
     ${optsHTML(d)}
     ${kind === 'k' ? (d.wrap ? wSummary(d) : kSummary(d)) : dSummary(d)}
     <div class="acts"><button class="btn" data-act="back">↩ رجوع للتصميمات</button><button class="btn primary" data-act="print">🖨 طباعة</button></div>
   </div>`;
-  box.querySelector('[data-act=back]').onclick = () => showDesign(kind);
+  box.querySelector('[data-act=back]').onclick = () => st.fromSaved ? goTab('s') : showDesign(kind);
+  if (st.fromSaved) box.querySelector('[data-act=back]').textContent = '↩ رجوع لتصميماتي';
   box.querySelector('[data-act=print]').onclick = () => window.print();
   bindOpts(box, kind, d, () => showChosen(kind));
   box.scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+
+/* =====================================================
+   SAVED DESIGNS (ذاكرة الجهاز)
+   ===================================================== */
+const SKEY = 'kdd_saved_v1';
+function loadSaved() { try { return JSON.parse(localStorage.getItem(SKEY) || '[]'); } catch (e) { return []; } }
+function storeSaved(list) { try { localStorage.setItem(SKEY, JSON.stringify(list)); return true; } catch (e) { return false; } }
+function saveDesign(kind, d) {
+  const list = loadSaved();
+  if (!d._sid) d._sid = Date.now() + '' + Math.floor(Math.random() * 1000);
+  if (!d._sname) d._sname = (kind === 'k' ? (d.wrap ? { L: 'مطبخ L', U: 'مطبخ U', O: 'مطبخ لف' }[d.W.sh] : 'مطبخ') : 'دريسنج') + ' — ' + new Date().toLocaleDateString('ar-EG', { day: 'numeric', month: 'short' });
+  const rec = { id: d._sid, kind, name: d._sname, date: Date.now(), d };
+  const i = list.findIndex(x => x.id === d._sid);
+  if (i >= 0) { rec.date = list[i].date; list[i] = rec; } else list.unshift(rec);
+  return storeSaved(list);
+}
+function reviveDesign(r) {
+  const d = r.d;
+  d.P = PALETTES.find(p => p.name === d.P.name) || d.P;
+  d._sid = r.id; d._sname = r.name;
+  return d;
+}
+function thumbOf(kind, d) {
+  try { return kind === 'k' ? (d.wrap ? drawPlan(d) : drawKitchen(d)) : drawDressing(d, d.door === 'open' ? 'in' : 'out').svg; }
+  catch (e) { return ''; }
+}
+function renderSaved() {
+  const list = loadSaved(), box = $('#sList');
+  if (!list.length) { box.innerHTML = '<div class="card" style="text-align:center;color:var(--mut)">لسه مافيش تصميمات محفوظة.<br>اختار أي تصميم من المطابخ أو الدريسنج وهيتحفظ هنا.</div>'; return; }
+  box.innerHTML = list.map(r => {
+    const d = reviveDesign(JSON.parse(JSON.stringify(r)));
+    return `<div class="card saved" data-id="${r.id}">
+      <div class="th">${thumbOf(r.kind, d)}</div>
+      <div class="info">
+        <div class="nm">${r.name}</div>
+        <div class="dt">${new Date(r.date).toLocaleString('ar-EG', { dateStyle: 'medium', timeStyle: 'short' })}</div>
+        <div class="tags" style="margin:0">${[d.P.name, HANDLES[d.handle]].map(t => `<span>${t}</span>`).join('')}</div>
+        <div class="sb">
+          <button class="btn primary" data-s="open">فتح</button>
+          <button class="btn" data-s="ren">✏️ اسم</button>
+          <button class="btn" data-s="del">🗑</button>
+        </div>
+      </div></div>`;
+  }).join('');
+  box.querySelectorAll('.saved').forEach(el => {
+    const id = el.dataset.id;
+    el.querySelector('[data-s=open]').onclick = () => {
+      const r = loadSaved().find(x => x.id === id); if (!r) return;
+      const d = reviveDesign(r);
+      V[r.kind] = { list: [d], i: 0, view: 'in', fromSaved: true };
+      goTab(r.kind); showChosen(r.kind);
+    };
+    el.querySelector('[data-s=ren]').onclick = () => {
+      const list2 = loadSaved(), r = list2.find(x => x.id === id); if (!r) return;
+      const nm = prompt('اسم التصميم', r.name); if (!nm || !nm.trim()) return;
+      r.name = nm.trim(); r.d._sname = r.name; storeSaved(list2); renderSaved();
+    };
+    el.querySelector('[data-s=del]').onclick = () => {
+      if (!confirm('تمسح التصميم ده؟')) return;
+      storeSaved(loadSaved().filter(x => x.id !== id)); renderSaved();
+    };
+  });
 }
 </script>
 </body>
