@@ -88,7 +88,7 @@ td.n{direction:ltr;text-align:right;font-variant-numeric:tabular-nums}
         <option value="pieces">مطابخ متعددة</option>
         <option value="wrap">مطبخ كامل لف دوران</option>
       </select></label>
-      <div class="row" id="kTopRow">
+      <div class="row" id="kTopRow" style="display:none">
         <label id="kCountL">عدد الوحدات / القطع<input type="number" id="kCount" value="1" min="1" max="10" inputmode="numeric"></label>
         <label>نوع الوحدات<select id="kType">
           <option value="both">سفلية وعلوية</option>
@@ -166,7 +166,7 @@ td.n{direction:ltr;text-align:right;font-variant-numeric:tabular-nums}
 </main>
 
 <script>
-const VERSION = '1.4.1';
+const VERSION = '1.4.2';
 document.getElementById('ver').textContent = 'v' + VERSION;
 
 /* ---------- helpers ---------- */
@@ -526,7 +526,9 @@ function kGenerate() {
 $('#kGo').onclick = () => $('#kMode').value === 'wrap' ? wGenerate() : kGenerate();
 function kModeChange() {
   const m = $('#kMode').value;
-  $('#kTopRow').style.display = m === 'wrap' ? 'none' : '';
+  $('#kTopRow').style.display = m === 'pieces' ? '' : 'none';
+  if (m === 'single') { $('#kCount').value = 1; $('#kType').value = 'both'; } // مطبخ كامل = وحدة واحدة سفلي وعلوي
+  else if (m === 'pieces' && (+$('#kCount').value || 1) < 2) $('#kCount').value = 2;
   $('#kUnits').style.display = m === 'wrap' ? 'none' : '';
   $('#kWrap').style.display = m === 'wrap' ? '' : 'none';
   $('#kErr').innerHTML = '';
