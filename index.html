@@ -1,0 +1,1410 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>مصمم المطابخ والدريسنج</title>
+<style>
+:root{--bg:#f6f3ee;--card:#fff;--ink:#2b2b2b;--mut:#7a7368;--acc:#a86a32;--acc2:#f3e6d7;--line:#e6dfd4}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Segoe UI",Tahoma,"Noto Kufi Arabic",Arial,sans-serif;background:var(--bg);color:var(--ink)}
+header{display:flex;align-items:center;justify-content:space-between;padding:14px 16px;background:#2f2a24;color:#fff}
+header h1{font-size:18px;margin:0}
+.ver{font-size:12px;background:rgba(255,255,255,.16);padding:3px 9px;border-radius:20px;direction:ltr}
+.tabs{display:flex;position:sticky;top:0;z-index:5;background:#fff;border-bottom:1px solid var(--line)}
+.tabs button{flex:1;padding:14px;border:0;background:none;font:inherit;font-size:16px;font-weight:700;color:var(--mut);border-bottom:3px solid transparent;cursor:pointer}
+.tabs button.on{color:var(--acc);border-color:var(--acc)}
+main{max-width:920px;margin:0 auto;padding:14px}
+.pane{display:none}.pane.on{display:block}
+.card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:12px}
+.unit-title{font-weight:800;color:var(--acc);margin-bottom:10px}
+label{display:block;font-size:14px;color:var(--mut);margin-bottom:10px}
+input[type=number],select{display:block;width:100%;margin-top:5px;padding:11px 12px;border:1px solid var(--line);border-radius:10px;font:inherit;font-size:16px;background:#fcfbf9;color:var(--ink)}
+input:focus,select:focus{outline:2px solid var(--acc2);border-color:var(--acc)}
+.row{display:flex;gap:10px}.row>*{flex:1;min-width:0}
+.chk{display:flex;align-items:center;gap:9px;color:var(--ink);font-weight:700;padding:6px 0 10px;cursor:pointer}
+.chk input{width:21px;height:21px;accent-color:var(--acc);margin:0}
+.sub{font-size:13px;color:var(--mut);margin:2px 0 6px}
+.ds{display:grid;grid-template-columns:repeat(auto-fill,minmax(78px,1fr));gap:8px;margin-bottom:6px}
+.ds input{margin-top:3px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:0 10px}
+.btn{border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:11px;padding:11px 14px;font:inherit;font-weight:700;cursor:pointer}
+.primary{background:var(--acc);border-color:var(--acc);color:#fff}
+.go{width:100%;padding:15px;font-size:18px;margin-top:4px}
+.err{background:#fdecea;color:#9b2c1f;border:1px solid #f3c4bd;border-radius:10px;padding:10px 12px;margin-bottom:12px;font-size:14px;line-height:1.7}
+.loader{text-align:center;padding:40px 10px;color:var(--mut)}
+.spin{width:44px;height:44px;border:4px solid var(--acc2);border-top-color:var(--acc);border-radius:50%;margin:0 auto 14px;animation:sp 0.8s linear infinite}
+@keyframes sp{to{transform:rotate(360deg)}}
+.vhead{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;gap:8px}
+.vhead b{font-size:17px;white-space:nowrap}
+.dots{display:flex;gap:4px;flex-wrap:wrap;justify-content:flex-end}
+.dots i{width:7px;height:7px;border-radius:50%;background:var(--line);display:block}
+.dots i.on{background:var(--acc)}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+.tags span{background:var(--acc2);color:#6e4520;font-size:12.5px;padding:4px 9px;border-radius:20px}
+.svgbox{background:#fbfaf7;border:1px solid var(--line);border-radius:12px;padding:6px;touch-action:pan-y}
+.svgbox svg{width:100%;height:auto;display:block;max-height:62vh}
+.vnav{display:flex;gap:8px;margin-top:10px}
+.vnav .btn{flex:1;padding:12px 6px}
+.vnav .primary{flex:1.4}
+.seg{display:flex;background:#efe9e0;border-radius:10px;padding:3px;margin-bottom:10px}
+.seg button{flex:1;border:0;background:none;padding:8px;border-radius:8px;font:inherit;font-weight:700;color:var(--mut);cursor:pointer}
+.seg button.on{background:#fff;color:var(--acc);box-shadow:0 1px 3px rgba(0,0,0,.08)}
+table{width:100%;border-collapse:collapse;font-size:14px;margin-top:8px}
+th,td{border-bottom:1px solid var(--line);padding:8px 6px;text-align:right}
+th{color:var(--mut);font-weight:700;background:#faf7f2}
+td.n{direction:ltr;text-align:right;font-variant-numeric:tabular-nums}
+.chosen-h{display:flex;align-items:center;gap:8px;font-size:18px;font-weight:800;color:#2e7d4f;margin-bottom:8px}
+.notes{font-size:13px;color:var(--mut);line-height:1.8;margin-top:10px;padding-right:18px}
+.two{display:grid;grid-template-columns:1fr;gap:10px}
+@media(min-width:700px){.two{grid-template-columns:1fr 1fr}}
+.cap{font-size:13px;color:var(--mut);text-align:center;margin:4px 0}
+.acts{display:flex;gap:8px;margin-top:12px}.acts .btn{flex:1}
+.opts{margin-top:10px;padding:10px;background:#faf7f2;border:1px solid var(--line);border-radius:12px}
+.olbl{font-size:13px;color:var(--mut);margin:2px 0 6px}.olbl b{color:var(--ink)}
+.sw{display:flex;flex-wrap:nowrap;gap:5px;margin-bottom:10px}
+.swb{flex:1 1 0;max-width:28px;aspect-ratio:1;min-width:0;border-radius:50%;border:1px solid rgba(0,0,0,.2);cursor:pointer;padding:0}
+.swb.on{outline:2px solid var(--acc);outline-offset:2px}
+.hs{display:flex;flex-wrap:nowrap;gap:5px}
+.hb{flex:1;border:1px solid var(--line);background:#fff;border-radius:20px;padding:7px 4px;font:inherit;font-size:13px;white-space:nowrap;cursor:pointer;color:var(--ink)}
+.hb.on{background:var(--acc);border-color:var(--acc);color:#fff}
+.allb{width:100%;margin-top:10px;font-size:14px}
+@media print{.opts{display:none!important}header,.tabs,.form,.vnav,.acts,.seg{display:none!important}.card{border:0}body{background:#fff}}
+</style>
+</head>
+<body>
+<header><h1>مصمم المطابخ والدريسنج</h1><span class="ver" id="ver"></span></header>
+<nav class="tabs">
+  <button class="on" data-tab="k">🍳 المطابخ</button>
+  <button data-tab="d">👔 الدريسنج</button>
+</nav>
+<main>
+<!-- ================= KITCHEN ================= -->
+<section class="pane on" id="pane-k">
+  <div class="form">
+    <div class="card">
+      <label>نوع المطبخ<select id="kMode">
+        <option value="single">مطبخ قطعة واحدة</option>
+        <option value="pieces">قطع منفصلة</option>
+        <option value="wrap">مطبخ كامل لف (على الحيطان)</option>
+      </select></label>
+      <div class="row" id="kTopRow">
+        <label id="kCountL" style="display:none">عدد الوحدات<input type="number" id="kCount" value="1" min="1" max="10" inputmode="numeric"></label>
+        <label>نوع الوحدات<select id="kType">
+          <option value="both">سفلية وعلوية</option>
+          <option value="lower">سفلية بس</option>
+          <option value="upper">علوية بس</option>
+        </select></label>
+      </div>
+    </div>
+    <div id="kUnits"></div>
+    <div class="card" id="kWrap" style="display:none">
+      <label>شكل المطبخ<select id="wShape">
+        <option value="L">حرف L (حائطين)</option>
+        <option value="U" selected>حرف U (3 حيطان)</option>
+        <option value="O">لف كامل (4 حيطان)</option>
+      </select></label>
+      <div class="sub" id="wHint"></div>
+      <div class="grid2" id="wWalls"></div>
+      <div id="wDoorBox" class="row">
+        <label>عرض باب المطبخ (سم)<input type="number" id="wDoor" value="90" inputmode="decimal"></label>
+        <label>مكان الباب في حائط د<select id="wDoorPos"><option value="center">في النص</option><option value="start">ناحية حائط ج</option><option value="end">ناحية حائط أ</option></select></label>
+      </div>
+      <div class="row">
+        <label>ارتفاع العلوي (سم)<input type="number" id="wUh" value="70" inputmode="decimal"></label>
+        <label>ارتفاع السفلي (سم)<input type="number" id="wH" value="90" inputmode="decimal"></label>
+      </div>
+      <div class="row">
+        <label>عرض وحدة الحوض (سم)<input type="number" id="wSink" value="90" inputmode="decimal"></label>
+        <label>البوتاجاز<select id="wStove"><option value="60">60 سم</option><option value="90">90 سم</option></select></label>
+      </div>
+      <label class="chk"><input type="checkbox" id="wFridge" checked> مكان للثلاجة</label>
+      <label id="wFwL">عرض مكان الثلاجة (سم)<input type="number" id="wFw" value="90" inputmode="decimal"></label>
+      <label class="chk"><input type="checkbox" id="wDr"> وحدة أدراج (صف واحد)</label>
+      <label id="wDnL" style="display:none">عدد الأدراج<input type="number" id="wDn" value="3" inputmode="numeric"></label>
+      <div class="sub">لو ماعلمتش على وحدة الأدراج، البرنامج هيوزّع الأدراج على وحدات المطبخ.</div>
+    </div>
+    <div id="kErr"></div>
+    <button class="btn primary go" id="kGo">ابدأ ✨</button>
+  </div>
+  <div id="kRes" style="margin-top:14px"></div>
+</section>
+
+<!-- ================= DRESSING ================= -->
+<section class="pane" id="pane-d">
+  <div class="form">
+    <div class="card">
+      <div class="row">
+        <label>العرض (سم)<input type="number" id="dW" value="240" inputmode="decimal"></label>
+        <label>الارتفاع (سم)<input type="number" id="dH" value="260" inputmode="decimal"></label>
+      </div>
+      <div class="row">
+        <label>العمق (سم)<input type="number" id="dD" value="60" inputmode="decimal"></label>
+        <label>عدد الصفوف (أعمدة جنب بعض)<input type="number" id="dCols" value="4" inputmode="numeric"></label>
+      </div>
+      <label>نوع الأبواب<select id="dDoor">
+        <option value="hinged">ضلف مفصلي</option>
+        <option value="sliding">جرار (سحّاب)</option>
+        <option value="open">مفتوح بدون أبواب</option>
+      </select></label>
+      <label class="chk"><input type="checkbox" id="dDr" checked> وحدة أدراج</label>
+      <div id="dDrBox">
+        <label>عدد الأدراج<input type="number" id="dDn" value="3" inputmode="numeric"></label>
+        <div class="sub">مقاسات الأدراج (اختياري — سيبها فاضية والبرنامج يحددها)</div>
+        <div class="ds" id="dDs"></div>
+      </div>
+      <label class="chk"><input type="checkbox" id="dTop"> سندرة علوية (تخزين فوق)</label>
+      <div id="dTopBox" style="display:none">
+        <label>ارتفاع السندرة (سم)<input type="number" id="dTh" value="45" inputmode="decimal"></label>
+      </div>
+    </div>
+    <div id="dErr"></div>
+    <button class="btn primary go" id="dGo">ابدأ ✨</button>
+  </div>
+  <div id="dRes" style="margin-top:14px"></div>
+</section>
+</main>
+
+<script>
+const VERSION = '1.4.0';
+document.getElementById('ver').textContent = 'v' + VERSION;
+
+/* ---------- helpers ---------- */
+const $ = (s, r = document) => r.querySelector(s);
+const fmt = v => String(Math.round(v * 10) / 10);
+const num = v => { const n = parseFloat(String(v ?? '').replace(',', '.')); return isNaN(n) ? null : n; };
+function split(total, weights) {
+  const s = weights.reduce((a, b) => a + b, 0);
+  const a = weights.map(w => Math.round(total * w / s * 2) / 2);
+  a[a.length - 1] = Math.round((a[a.length - 1] + total - a.reduce((x, y) => x + y, 0)) * 10) / 10;
+  return a;
+}
+function seeded(seed) { return () => { seed = (seed * 9301 + 49297) % 233280; return seed / 233280; }; }
+function shuffle(arr, seed) { const r = seeded(seed); for (let i = arr.length - 1; i > 0; i--) { const j = Math.floor(r() * (i + 1)); [arr[i], arr[j]] = [arr[j], arr[i]]; } return arr; }
+function hash(str) { let h = 7; for (const c of str) h = (h * 31 + c.charCodeAt(0)) % 100000; return h || 1; }
+
+const PALETTES = [
+  { name: 'أبيض مطفي وخشب', front: '#f3f0e8', edge: '#bdb5a5', carcass: '#e6e0d4', counter: '#9a7652', inner: '#f7f3ea', handle: '#3a3a3a', dark: false },
+  { name: 'رمادي فحمي', front: '#4b5157', edge: '#2c3034', carcass: '#3d4247', counter: '#e2ddd4', inner: '#dcd8d0', handle: '#c9a96e', dark: true },
+  { name: 'أخضر زيتوني', front: '#66704f', edge: '#454c35', carcass: '#5a6346', counter: '#efe9df', inner: '#ece6d8', handle: '#d9bb80', dark: true },
+  { name: 'خشب جوز طبيعي', front: '#a8774d', edge: '#7a5536', carcass: '#946a45', counter: '#2e2e2e', inner: '#ead9c2', handle: '#1f1f1f', dark: true },
+  { name: 'كحلي ونحاسي', front: '#2d3e56', edge: '#1b283a', carcass: '#26354a', counter: '#ece8e0', inner: '#e3dfd6', handle: '#c48c50', dark: true },
+  { name: 'بيج كريمي', front: '#e3d3b8', edge: '#b8a688', carcass: '#d6c4a6', counter: '#5b4a3a', inner: '#f3ebdd', handle: '#6b5440', dark: false },
+  { name: 'أبيض لامع', front: '#fbfbfb', edge: '#c8c8c8', carcass: '#ececec', counter: '#3a3a3a', inner: '#f5f5f5', handle: '#9a9a9a', dark: false },
+  { name: 'تيراكوتا', front: '#b8654a', edge: '#8a4633', carcass: '#a65a41', counter: '#f0ebe3', inner: '#efe2d6', handle: '#2b2b2b', dark: true },
+  { name: 'رمادي فاتح', front: '#c9ccce', edge: '#9a9ea1', carcass: '#b9bcbf', counter: '#6b5a48', inner: '#eeeeec', handle: '#2f2f2f', dark: false },
+  { name: 'أسود ودهبي', front: '#232323', edge: '#0f0f0f', carcass: '#1b1b1b', counter: '#e8e2d6', inner: '#d8d2c6', handle: '#c9a44c', dark: true }
+];
+const STYLEN = { flat: 'وش سادة', shaker: 'وش برواز (شيكر)', vgroove: 'حفر طولي', hgroove: 'حفر عرضي', mirror: 'ضلف مراية' };
+let FSTYLE = 'flat';
+const HKEYS = ['bar', 'gola', 'knob', 'edge'];
+const HSHORT = { bar: 'طولي', gola: 'جولا', knob: 'زرار', edge: 'حافة' };
+const HANDLES = { bar: 'مقبض طولي', knob: 'مقبض زرار', gola: 'بدون مقابض (جولا)', edge: 'مقبض حافة' };
+const CL = ['#8aa3b8', '#c98f7a', '#a9b58f', '#d7c28f', '#7d7d92', '#b58fa9', '#e0b9a0', '#6f8f86'];
+
+/* ---------- SVG primitives ---------- */
+const R = (x, y, w, h, fill, extra = '') => `<rect x="${x}" y="${y}" width="${Math.max(0, w)}" height="${Math.max(0, h)}" fill="${fill}" ${extra}/>`;
+const T = (x, y, t, fs, extra = '') => `<text x="${x}" y="${y}" font-size="${fs}" text-anchor="middle" ${extra}>${t}</text>`;
+function front(f, P, st = FSTYLE) {
+  let s = R(f.x, f.y, f.w, f.h, P.front, `rx=".5" stroke="${P.edge}" stroke-width=".3"`);
+  const ln = (x1, y1, x2, y2) => `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${P.edge}" stroke-width=".35" opacity=".85"/>`;
+  if (st === 'shaker') {
+    const m = Math.min(5, f.w * .14, f.h * .14);
+    if (m > 1.5) s += R(f.x + m, f.y + m, f.w - 2 * m, f.h - 2 * m, 'none', `stroke="${P.edge}" stroke-width=".45" rx=".3"`);
+  } else if (st === 'vgroove') {
+    const k = Math.max(2, Math.round(f.w / 8));
+    for (let i = 1; i < k; i++) s += ln(f.x + i * f.w / k, f.y + .5, f.x + i * f.w / k, f.y + f.h - .5);
+  } else if (st === 'hgroove') {
+    if (f.h > 25) { const k = Math.round(f.h / 10); for (let i = 1; i < k; i++) s += ln(f.x + .5, f.y + i * f.h / k, f.x + f.w - .5, f.y + i * f.h / k); }
+  } else if (st === 'mirror') {
+    const m = Math.min(4, f.w * .1);
+    s += R(f.x + m, f.y + m, f.w - 2 * m, f.h - 2 * m, '#dfe7eb', `stroke="${P.edge}" stroke-width=".3"`) +
+      `<line x1="${f.x + m + 3}" y1="${f.y + f.h * .35}" x2="${f.x + f.w * .7}" y2="${f.y + m + 6}" stroke="#fff" stroke-width="1.2" opacity=".9"/>` +
+      `<line x1="${f.x + m + 3}" y1="${f.y + f.h * .5}" x2="${f.x + f.w - m - 2}" y2="${f.y + f.h * .2}" stroke="#fff" stroke-width=".6" opacity=".8"/>`;
+  }
+  return s;
+}
+const subStyle = () => FSTYLE === 'mirror' ? 'flat' : FSTYLE;
+function hingeLines(f, hinge, col) {
+  return '';
+  const hx = hinge === 'L' ? f.x : f.x + f.w, ox = hinge === 'L' ? f.x + f.w : f.x, my = f.y + f.h / 2;
+  return `<path d="M${ox} ${f.y} L${hx} ${my} L${ox} ${f.y + f.h}" fill="none" stroke="${col}" stroke-width=".35" stroke-dasharray="2 1.5"/>`;
+}
+function flapLines(f, col) {
+  const cx = f.x + f.w / 2, cy = f.y + f.h / 2, a = Math.min(3, f.h / 6);
+  return `<path d="M${cx - a} ${cy + a / 2} L${cx} ${cy - a / 2} L${cx + a} ${cy + a / 2}" fill="none" stroke="${col}" stroke-width=".5" stroke-linecap="round"/>`;
+  return `<path d="M${f.x} ${f.y + f.h} L${f.x + f.w / 2} ${f.y} L${f.x + f.w} ${f.y + f.h}" fill="none" stroke="${col}" stroke-width=".35" stroke-dasharray="2 1.5"/>`;
+}
+function glass(f, P) {
+  const m = Math.min(5, f.w * .15, f.h * .12);
+  return R(f.x + m, f.y + m, f.w - 2 * m, f.h - 2 * m, '#cfe6ee', `stroke="${P.edge}" stroke-width=".3" opacity=".85"`) +
+    `<line x1="${f.x + m + 3}" y1="${f.y + f.h * .45}" x2="${f.x + f.w * .55}" y2="${f.y + m + 3}" stroke="#fff" stroke-width=".8" opacity=".8"/>` +
+    `<line x1="${f.x + m + 3}" y1="${f.y + f.h * .6}" x2="${f.x + f.w * .7}" y2="${f.y + m + 4}" stroke="#fff" stroke-width=".5" opacity=".7"/>`;
+}
+function openShelf(f, P) {
+  let s = R(f.x, f.y, f.w, f.h, P.inner, `stroke="${P.edge}" stroke-width=".3"`);
+  const levels = [f.y + f.h / 3, f.y + 2 * f.h / 3, f.y + f.h - 1.2];
+  levels.forEach((y, k) => {
+    if (k < 2) s += R(f.x, y, f.w, 1.2, P.carcass, `stroke="${P.edge}" stroke-width=".2"`);
+    const n = Math.max(1, Math.floor(f.w / 9));
+    for (let i = 0; i < n; i++) {
+      const h = 5 + ((i * 7 + k * 3) % 4);
+      s += R(f.x + 3 + i * (f.w - 6) / n, y - h, 4, h, CL[(i + k * 2) % CL.length], 'rx=".8" opacity=".9"');
+    }
+  });
+  return s;
+}
+/* handle drawing.  ctx: doorLower | doorUpper | drawer | flap | doorTall */
+function handle(t, f, ctx, hinge, P) {
+  const c = P.handle;
+  if (t === 'gola') {
+    if (ctx === 'doorTall') { const gx = hinge === 'L' ? f.x + f.w - 1.4 : f.x; return R(gx, f.y, 1.4, f.h, P.edge, 'opacity=".9"'); }
+    if (ctx === 'doorLower' || ctx === 'drawer') return R(f.x, f.y, f.w, 1.6, P.edge, 'opacity=".9"');
+    return R(f.x, f.y + f.h - 1.6, f.w, 1.6, P.edge, 'opacity=".9"');
+  }
+  if (ctx === 'drawer' || ctx === 'flap') {
+    const cx = f.x + f.w / 2, cy = ctx === 'drawer' ? f.y + Math.min(5, f.h / 2) : f.y + f.h - 4;
+    if (t === 'knob') return `<circle cx="${cx}" cy="${cy}" r="1.2" fill="${c}"/>`;
+    if (t === 'edge') return R(cx - f.w * .2, ctx === 'drawer' ? f.y : f.y + f.h - 1, f.w * .4, 1, c);
+    const L = Math.min(f.w * .45, 32); return R(cx - L / 2, cy - .6, L, 1.2, c, 'rx=".6"');
+  }
+  const ox = hinge === 'L' ? f.x + f.w - 3.5 : f.x + 3.5;
+  if (ctx === 'doorTall') {
+    const cy = f.yHandle ?? (f.y + f.h / 2);
+    if (t === 'knob') return `<circle cx="${ox}" cy="${cy}" r="1.3" fill="${c}"/>`;
+    if (t === 'edge') { const ex = hinge === 'L' ? f.x + f.w - 1 : f.x; return R(ex, cy - 6, 1, 12, c); }
+    return R(ox - .6, cy - 15, 1.2, 30, c, 'rx=".6"');
+  }
+  const lower = ctx === 'doorLower', L = Math.min(f.h * .3, 22);
+  if (t === 'knob') return `<circle cx="${ox}" cy="${lower ? f.y + 6 : f.y + f.h - 6}" r="1.2" fill="${c}"/>`;
+  if (t === 'edge') { const ew = Math.min(12, f.w * .4); return R(hinge === 'L' ? f.x + f.w - ew : f.x, lower ? f.y : f.y + f.h - 1, ew, 1, c); }
+  return R(ox - .6, lower ? f.y + 4 : f.y + f.h - 4 - L, 1.2, L, c, 'rx=".6"');
+}
+function hDim(x1, x2, y, fs) {
+  const t = fs * .35;
+  return `<line x1="${x1}" y1="${y}" x2="${x2}" y2="${y}" stroke="#8a8378" stroke-width=".3"/>` +
+    `<line x1="${x1}" y1="${y - t}" x2="${x1}" y2="${y + t}" stroke="#8a8378" stroke-width=".3"/>` +
+    `<line x1="${x2}" y1="${y - t}" x2="${x2}" y2="${y + t}" stroke="#8a8378" stroke-width=".3"/>`;
+}
+function vDim(x, y1, y2, fs, label) {
+  const t = fs * .35;
+  return `<line x1="${x}" y1="${y1}" x2="${x}" y2="${y2}" stroke="#8a8378" stroke-width=".3"/>` +
+    `<line x1="${x - t}" y1="${y1}" x2="${x + t}" y2="${y1}" stroke="#8a8378" stroke-width=".3"/>` +
+    `<line x1="${x - t}" y1="${y2}" x2="${x + t}" y2="${y2}" stroke="#8a8378" stroke-width=".3"/>` +
+    `<text x="${x + fs * .5}" y="${(y1 + y2) / 2 + fs * .3}" font-size="${fs * .8}" text-anchor="start" fill="#5e574d">${label}</text>`;
+}
+function svgWrap(VW, VH, body) {
+  return `<svg viewBox="0 0 ${VW} ${VH}" direction="ltr" xmlns="http://www.w3.org/2000/svg" font-family="Segoe UI,Tahoma,Arial,sans-serif">
+  <defs><pattern id="hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="6" height="6" fill="#e7e2d8"/><line x1="0" y1="0" x2="0" y2="6" stroke="#b9b1a3" stroke-width="1"/></pattern><pattern id="tile" width="10" height="10" patternUnits="userSpaceOnUse"><rect width="10" height="10" fill="#efece6"/><path d="M0 0H10M0 0V10" stroke="#ddd7cc" stroke-width=".4"/></pattern></defs>${body}</svg>`;
+}
+
+/* ---------- tabs ---------- */
+document.querySelectorAll('.tabs button').forEach(b => b.onclick = () => {
+  document.querySelectorAll('.tabs button').forEach(x => x.classList.toggle('on', x === b));
+  document.querySelectorAll('.pane').forEach(p => p.classList.toggle('on', p.id === 'pane-' + b.dataset.tab));
+});
+
+/* =====================================================
+   KITCHEN
+   ===================================================== */
+let kUnits = [];
+const kDefault = () => ({ w: 240, h: 90, uh: 70, cols: 4, drawers: false, dn: 3, ds: [] });
+function kUnitHTML(u, i, type) {
+  const dn = Math.max(1, Math.min(8, parseInt(u.dn) || 1));
+  let ds = '';
+  for (let j = 0; j < dn; j++) ds += `<label>درج ${j + 1}<input type="number" data-k="ds" data-i="${i}" data-j="${j}" value="${u.ds[j] ?? ''}" placeholder="تلقائي" inputmode="decimal"></label>`;
+  return `<div class="card">
+    <div class="unit-title">الوحدة ${i + 1}</div>
+    <div class="row">
+      ${type === 'both' ? `<label>ارتفاع العلوي (سم)<input type="number" data-k="uh" data-i="${i}" value="${u.uh}" inputmode="decimal"></label>` : ''}
+      <label>${type === 'both' ? 'ارتفاع السفلي (سم)' : 'الارتفاع (سم)'}<input type="number" data-k="h" data-i="${i}" value="${u.h}" inputmode="decimal"></label>
+    </div>
+    <div class="row">
+      <label>العرض (سم)<input type="number" data-k="w" data-i="${i}" value="${u.w}" inputmode="decimal"></label>
+      <label>عدد الصفوف (ضلف جنب بعض)<input type="number" data-k="cols" data-i="${i}" value="${u.cols}" inputmode="numeric"></label>
+    </div>
+    ${type !== 'upper' ? `<label class="chk"><input type="checkbox" data-k="drawers" data-i="${i}" ${u.drawers ? 'checked' : ''}> وحدة أدراج (صف واحد)</label>
+    ${!u.drawers ? '<div class="sub" style="margin-top:-6px;margin-bottom:8px">من غير وحدة أدراج، الأدراج هتتوزع على الضلف</div>' : ''}
+    ${u.drawers ? `<label>عدد الأدراج<input type="number" data-k="dn" data-i="${i}" value="${u.dn}" inputmode="numeric"></label>
+      <div class="sub">مقاسات الأدراج — الارتفاع (اختياري، سيبها فاضية والبرنامج يحددها)</div><div class="ds">${ds}</div>` : ''}` : ''}
+  </div>`;
+}
+function kRender() {
+  const cnt = Math.max(1, Math.min(10, parseInt($('#kCount').value) || 1));
+  while (kUnits.length < cnt) kUnits.push(kDefault());
+  const type = $('#kType').value;
+  $('#kUnits').innerHTML = kUnits.slice(0, cnt).map((u, i) => kUnitHTML(u, i, type)).join('');
+}
+$('#kCount').addEventListener('change', kRender);
+$('#kType').addEventListener('change', kRender);
+$('#kUnits').addEventListener('input', e => {
+  const t = e.target, k = t.dataset.k; if (!k) return;
+  const u = kUnits[+t.dataset.i];
+  if (k === 'drawers') { u.drawers = t.checked; kRender(); return; }
+  if (k === 'ds') { u.ds[+t.dataset.j] = t.value; return; }
+  u[k] = t.value;
+});
+$('#kUnits').addEventListener('change', e => { if (e.target.dataset.k === 'dn') kRender(); });
+kRender();
+
+function drawerHeights(total, n, dist, custom) {
+  let a, note = '', mode = dist;
+  if (custom) {
+    const s = custom.reduce((x, y) => x + y, 0); a = custom.slice(); mode = 'custom';
+    if (Math.abs(s - total) > 0.5) { a = custom.map(v => v * total / s); note = `مجموع مقاسات الأدراج (${fmt(s)} سم) اتظبط على الارتفاع المتاح (${fmt(total)} سم) بنفس النسب`; }
+  } else if (dist === 'graduated' && n > 1) {
+    a = Array.from({ length: n }, (_, i) => 1 + .35 * i);
+  } else if (dist === 'deepBottom' && n > 1) {
+    const top = Math.max(12, Math.min(18, total * .2));
+    const bottom = total - top * (n - 1);
+    a = bottom > top * 1.3 ? [...Array(n - 1).fill(top), bottom] : Array(n).fill(1);
+    if (bottom <= top * 1.3) mode = 'equal';
+  } else { a = Array(n).fill(1); mode = 'equal'; }
+  const out = mode === 'custom' && !note ? a.map(v => Math.round(v * 10) / 10) : split(total, a);
+  return { dh: out, note, mode };
+}
+const POSN = { right: 'الأدراج يمين', left: 'الأدراج شمال', center: 'الأدراج في النص' };
+const WMN = { equal: 'ضلف متساوية', drawerWide: 'عمود الأدراج أعرض', endsWide: 'الأطراف أعرض', centerWide: 'الضلفة اللي في النص أعرض', firstWide: 'أول ضلفة أعرض' };
+const DISTN = { equal: 'أدراج متساوية', graduated: 'أدراج متدرجة', deepBottom: 'درج سفلي عميق', custom: 'مقاسات الأدراج بتاعتك' };
+const UPN = { doors: 'علوي ضلف عادية', glass: 'علوي زجاج', open: 'علوي فيه رف مفتوح', flap: 'علوي قلاب لفوق', mixed: 'زجاج جنب الشفاط' };
+const mid = n => Math.floor(n / 2);
+// شكل السفلي لكل عمود. nd = فيه أدراج متوزعة (يُستخدم بس لما مفيش وحدة أدراج)
+const LPAT = {
+  doors: { n: 'سفلي ضلف عادية', f: () => 'door' },
+  openL: { n: 'رف مفتوح سفلي على الشمال', f: c => c === 0 ? 'open' : 'door', min: 2 },
+  openR: { n: 'رف مفتوح سفلي على اليمين', f: (c, n) => c === n - 1 ? 'open' : 'door', min: 2 },
+  openBoth: { n: 'رفوف مفتوحة سفلي على الطرفين', f: (c, n) => c === 0 || c === n - 1 ? 'open' : 'door', min: 4 },
+  topAll: { n: 'درج فوق كل ضلفة', nd: 1, f: () => 'doorTop' },
+  topAlt: { n: 'أدراج متوزعة (ضلفة وضلفة)', nd: 1, f: c => c % 2 ? 'door' : 'doorTop', min: 2 },
+  topEnds: { n: 'أدراج فوق ضلف الأطراف', nd: 1, f: (c, n) => c === 0 || c === n - 1 ? 'doorTop' : 'door', min: 3 },
+  pansEnds: { n: 'أدراج كبيرة على الأطراف', nd: 1, f: (c, n) => c === 0 || c === n - 1 ? 'pans' : 'door', min: 3 },
+  pansAlt: { n: 'أدراج كبيرة وضلف متبادلة', nd: 1, f: c => c % 2 ? 'pans' : 'door', min: 2 },
+  pansMid: { n: 'أدراج كبيرة في النص', nd: 1, f: (c, n) => c === mid(n) ? 'pans' : 'doorTop', min: 3 },
+  pansAll: { n: 'كله أدراج كبيرة', nd: 1, f: () => 'pans' },
+  openTop: { n: 'رف مفتوح + أدراج فوق الضلف', nd: 1, f: (c, n) => c === n - 1 ? 'open' : 'doorTop', min: 3 }
+};
+// شكل العلوي لكل عمود — ممنوع أدراج في العلوي
+const UPPER_OK = ['door', 'glass', 'flap', 'open', 'split', 'splitGlass'];
+const UPAT = {
+  doors: { n: 'علوي ضلف', f: () => 'door' },
+  glass: { n: 'علوي زجاج', f: () => 'glass' },
+  flap: { n: 'علوي قلاب لفوق', f: () => 'flap' },
+  glassEnds: { n: 'زجاج على أطراف العلوي', f: (c, n) => c === 0 || c === n - 1 ? 'glass' : 'door', min: 3 },
+  glassMid: { n: 'زجاج في نص العلوي', f: (c, n) => c === mid(n) ? 'glass' : 'door', min: 3 },
+  glassAlt: { n: 'زجاج وضلف متبادل', f: c => c % 2 ? 'glass' : 'door', min: 2 },
+  openEnds: { n: 'رفوف مفتوحة على أطراف العلوي', f: (c, n) => c === 0 || c === n - 1 ? 'open' : 'door', min: 3 },
+  openMid: { n: 'رف مفتوح في نص العلوي', f: (c, n) => c === mid(n) ? 'open' : 'door', min: 2 },
+  split: { n: 'العلوي ضلفتين فوق بعض (الصغيرة تحت)', f: () => 'split' },
+  splitGlass: { n: 'زجاج فوق وضلفة صغيرة تحت', f: () => 'splitGlass' },
+  flapOpen: { n: 'قلابات ورف مفتوح في النص', f: (c, n) => c === mid(n) ? 'open' : 'flap', min: 3 }
+};
+const TALLN = { left: 'دولاب طويل (كولون) على الشمال', right: 'دولاب طويل (كولون) على اليمين' };
+
+function kLayout(u, o, type, ui, nu) {
+  const n = u.cols, hasL = type !== 'upper', hasU = type !== 'lower';
+  let di = -1;
+  if (u.dr) di = o.pos === 'left' ? 0 : o.pos === 'right' ? n - 1 : Math.floor((n - 1) / 2);
+  const wts = Array(n).fill(1); let wmA = 'equal';
+  if (o.wm === 'drawerWide' && u.dr && n > 1) { wts[di] = 1.45; wmA = 'drawerWide'; }
+  else if (o.wm === 'endsWide' && n >= 3) { wts[0] = wts[n - 1] = 1.3; wmA = 'endsWide'; }
+  else if (o.wm === 'centerWide' && n >= 3) { wts[mid(n)] = 1.4; wmA = 'centerWide'; }
+  else if (o.wm === 'firstWide' && n >= 2 && !u.dr) { wts[0] = 1.4; wmA = 'firstWide'; }
+  const cw = split(u.w, wts);
+  const fh = u.h - 14, uhv = type === 'both' ? u.uh : u.h;
+  const lp = LPAT[o.lp], up = UPAT[o.up];
+  const lt = hasL ? Array.from({ length: n }, (_, c) => {
+    if (c === di) return 'stack';
+    let t = (n >= (lp.min || 1)) ? lp.f(c, n) : 'door';
+    if (u.dr && (t === 'doorTop' || t === 'pans')) t = 'door';          // وحدة أدراج = صف واحد بس
+    if (t === 'doorTop' && fh < 45) t = 'door';
+    if (t === 'pans' && fh < 36) t = 'door';
+    return t;
+  }) : [];
+  if (hasL && !u.dr && !lt.some(t => t === 'doorTop' || t === 'pans') && fh >= 45) return null; // من غير وحدة أدراج لازم الأدراج تتوزع
+  const ut = hasU ? Array.from({ length: n }, (_, c) => {
+    let t = (n >= (up.min || 1)) ? up.f(c, n) : 'door';
+    if ((t === 'split' || t === 'splitGlass') && uhv < 50) t = 'door';
+    return UPPER_OK.includes(t) ? t : 'door';
+  }) : [];
+  let tall = -1;
+  if (type === 'both' && o.tall !== 'none') {
+    if (o.tall === 'left' && ui === 0 && n >= 2) tall = 0;
+    if (o.tall === 'right' && ui === nu - 1 && n >= 2) tall = n - 1;
+    if (tall === di) tall = -1;
+  }
+  let dh = null, note = '', distA = null;
+  if (u.dr) { const r = drawerHeights(fh, u.dn, o.dist, u.ds); dh = r.dh; note = r.note; distA = r.mode; }
+  return { n, cw, di, dh, distA, wmA, lt, ut, tall, note, tr: Math.round(uhv * .3) };
+}
+
+/* pick N designs, each as different as possible from the ones already picked (no repeats) */
+function diverseSelect(cands, N, distFn) {
+  if (!cands.length) return [];
+  const sel = [cands[0]], used = new Set([0]);
+  const minD = cands.map(c => distFn(c, cands[0]));
+  while (sel.length < N && sel.length < cands.length) {
+    let bi = -1, bv = -1;
+    for (let i = 0; i < cands.length; i++) if (!used.has(i) && minD[i] > bv) { bv = minD[i]; bi = i; }
+    if (bi < 0 || bv <= 0) break;
+    used.add(bi); sel.push(cands[bi]);
+    for (let i = 0; i < cands.length; i++) if (!used.has(i)) minD[i] = Math.min(minD[i], distFn(cands[i], cands[bi]));
+  }
+  return sel;
+}
+function paint(list) {
+  return list.map((d, i) => ({ ...d, base: d.labels, P: PALETTES[i % PALETTES.length], handle: HKEYS[(i + Math.floor(i / PALETTES.length)) % HKEYS.length] }));
+}
+
+function kGenerate() {
+  const type = $('#kType').value, cnt = Math.max(1, Math.min(10, parseInt($('#kCount').value) || 1));
+  const hasL = type !== 'upper', hasU = type !== 'lower';
+  const units = [], errs = [], notes = [];
+  kUnits.slice(0, cnt).forEach((u, i) => {
+    const w = num(u.w), h = num(u.h), uh = num(u.uh), cols = parseInt(u.cols);
+    const tag = cnt > 1 ? `الوحدة ${i + 1}: ` : '';
+    if (!w || w < 20) errs.push(tag + 'اكتب عرض صحيح (20 سم أو أكتر)');
+    if (!h || h < 30) errs.push(tag + 'اكتب ارتفاع صحيح');
+    if (type === 'both' && (!uh || uh < 20)) errs.push(tag + 'اكتب ارتفاع العلوي');
+    if (!cols || cols < 1) errs.push(tag + 'اكتب عدد الصفوف (1 أو أكتر)');
+    else if (w && w / cols < 15) errs.push(tag + 'الضلف هتطلع ضيقة جدًا، قلل عدد الصفوف');
+    const dr = hasL && u.drawers;
+    let dn = parseInt(u.dn) || 0, ds = null;
+    if (dr) {
+      if (dn < 1) errs.push(tag + 'اكتب عدد الأدراج');
+      dn = Math.min(dn, 8);
+      const v = (u.ds || []).slice(0, dn).map(num);
+      if (v.length === dn && v.every(x => x && x > 0)) ds = v;
+      else if (v.some(x => x)) notes.push(tag + 'مقاسات الأدراج ناقصة، فالبرنامج حددها تلقائي');
+      if (h && h - 14 < dn * 8) errs.push(tag + 'الارتفاع مش كفاية لعدد الأدراج ده');
+    }
+    units.push({ w, h, uh: type === 'both' ? uh : null, cols, dr, dn, ds });
+  });
+  if (errs.length) { $('#kErr').innerHTML = `<div class="err">${errs.join('<br>')}</div>`; return; }
+  $('#kErr').innerHTML = '';
+
+  const anyD = units.some(u => u.dr), allD = units.every(u => u.dr);
+  const LP = !hasL ? ['doors'] : Object.keys(LPAT).filter(k => allD ? !LPAT[k].nd : !anyD ? LPAT[k].nd : true);
+  const UP = hasU ? Object.keys(UPAT) : ['doors'];
+  const STY = ['flat', 'shaker', 'vgroove', 'hgroove'];
+  const TALL = type === 'both' ? ['none', 'left', 'right'] : ['none'];
+  const WM = ['equal', 'drawerWide', 'endsWide', 'centerWide', 'firstWide'];
+  const POS = anyD ? ['right', 'left', 'center'] : ['-'];
+  const DIST = anyD ? ['equal', 'graduated', 'deepBottom'] : ['-'];
+  const dims = [LP, UP, STY, TALL, WM, POS, DIST];
+  const total = dims.reduce((a, d) => a * d.length, 1);
+  const seed = hash(JSON.stringify(units) + type), rnd = seeded(seed);
+  const idxs = [];
+  if (total <= 8000) for (let i = 0; i < total; i++) idxs.push(i);
+  else for (let i = 0; i < 8000; i++) idxs.push(Math.floor(rnd() * total));
+  shuffle(idxs, seed);
+  idxs.unshift(0); // التصميم الكلاسيكي أول واحد
+  const seen = new Set(), cands = [];
+  for (const ix of idxs) {
+    let r = ix; const v = dims.map(d => { const k = r % d.length; r = Math.floor(r / d.length); return d[k]; });
+    const [lp, up, style, tall, wm, pos, dist] = v;
+    const lay = units.map((u, ui) => kLayout(u, { lp, up, tall, wm, pos, dist }, type, ui, units.length));
+    if (lay.some(l => !l)) continue;
+    const sig = style + JSON.stringify(lay.map(l => [l.cw, l.di, l.dh, l.lt, l.ut, l.tall]));
+    if (seen.has(sig)) continue; seen.add(sig);
+    const labels = [STYLEN[style]];
+    if (hasL) labels.push(LPAT[lp].n);
+    if (anyD && units.some(u => u.dr && u.cols > 1)) labels.push(POSN[pos]);
+    const dl = lay.find(l => l.distA); if (dl) labels.push(DISTN[dl.distA]);
+    const wmA = lay.find(l => l.wmA !== 'equal')?.wmA; if (wmA) labels.push(WMN[wmA]);
+    if (hasU) labels.push(UPAT[up].n);
+    const tl = lay.find(l => l.tall >= 0); if (tl) labels.push(TALLN[tall]);
+    cands.push({
+      lay, labels, style,
+      f: { lt: JSON.stringify(lay.map(l => l.lt)), ut: JSON.stringify(lay.map(l => l.ut)), tall: lay.map(l => l.tall).join(), style, wm: lay.map(l => l.wmA).join(), di: lay.map(l => l.di).join(), dist: lay.map(l => l.distA).join() }
+    });
+  }
+  const dfn = (a, b) => (a.f.lt !== b.f.lt ? 3 : 0) + (a.f.ut !== b.f.ut ? 3 : 0) + (a.f.tall !== b.f.tall ? 3 : 0) +
+    (a.f.style !== b.f.style ? 2 : 0) + (a.f.di !== b.f.di ? 2 : 0) + (a.f.wm !== b.f.wm ? 1.5 : 0) + (a.f.dist !== b.f.dist ? 1 : 0);
+  const picked = paint(diverseSelect(cands, 100, dfn));
+  runViewer('k', picked.map(d => ({ ...d, units, hasL, hasU, type, notes })));
+}
+$('#kGo').onclick = () => $('#kMode').value === 'wrap' ? wGenerate() : kGenerate();
+function kModeChange() {
+  const m = $('#kMode').value;
+  $('#kTopRow').style.display = m === 'wrap' ? 'none' : '';
+  $('#kCountL').style.display = m === 'pieces' ? '' : 'none';
+  if (m === 'single') $('#kCount').value = 1;
+  if (m === 'pieces' && (+$('#kCount').value || 1) < 2) $('#kCount').value = 2;
+  $('#kUnits').style.display = m === 'wrap' ? 'none' : '';
+  $('#kWrap').style.display = m === 'wrap' ? '' : 'none';
+  $('#kErr').innerHTML = '';
+  kRender();
+}
+$('#kMode').addEventListener('change', kModeChange);
+/* used by the dressing tab */
+function fill50(list, seed, N = 50) {
+  const first = list.shift();
+  const base = [first, ...shuffle(list, seed)];
+  const out = [], used = new Set();
+  let i = 0, round = 0;
+  while (out.length < N && round < 40) {
+    for (let b = 0; b < base.length && out.length < N; b++) {
+      const pi = (i + round * 3) % PALETTES.length, hi = (i + round) % HKEYS.length;
+      const key = b + '|' + pi + '|' + hi;
+      if (!used.has(key)) { used.add(key); out.push({ ...base[b], base: base[b].labels, P: PALETTES[pi], handle: HKEYS[hi] }); i++; }
+    }
+    round++;
+  }
+  return out;
+}
+const lab = d => [...d.base, d.P.name, HANDLES[d.handle]];
+
+function upperFront(t, f, P, d, lc, hg, tr) {
+  if (t === 'open') return openShelf(f, P);
+  if (t === 'flap') return front(f, P) + flapLines(f, lc) + handle(d.handle, f, 'flap', null, P);
+  if (t === 'split' || t === 'splitGlass') {
+    const big = { x: f.x, y: f.y, w: f.w, h: f.h - tr }, small = { x: f.x, y: f.y + f.h - tr + .4, w: f.w, h: tr - .4 };
+    return front(big, P) + (t === 'splitGlass' ? glass(big, P) : '') + handle(d.handle, big, 'doorUpper', hg, P) +
+      front(small, P) + handle(d.handle, small, 'doorUpper', hg, P);
+  }
+  return front(f, P) + (t === 'glass' ? glass(f, P) : '') + handle(d.handle, f, 'doorUpper', hg, P);
+}
+function drawKitchen(d) {
+  FSTYLE = d.style;
+  const P = d.P, L = d.lay, U = d.units, gap = 25, both = d.hasL && d.hasU;
+  const totW = U.reduce((a, u) => a + u.w, 0) + gap * (U.length - 1);
+  const totH = Math.max(...U.map(u => both ? u.h + 60 + u.uh : u.h));
+  const fs = Math.max(4, Math.min(11, Math.max(totW, totH) / 34));
+  const mt = fs * 4.2, mb = fs * (U.length > 1 ? 3 : 1.5), ml = fs * 1.2, mr = fs * 4.8;
+  const VW = totW + ml + mr, VH = totH + mt + mb, floor = mt + totH;
+  const lc = P.dark ? 'rgba(255,255,255,.75)' : 'rgba(0,0,0,.45)', tin = P.dark ? '#fff' : '#333';
+  let s = '', x = ml;
+  U.forEach((u, ui) => {
+    const l = L[ui];
+    const colX = c => x + l.cw.slice(0, c).reduce((a, b) => a + b, 0);
+    if (d.hasL) {
+      const lt = floor - u.h;
+      if (both) s += R(x, lt - 60, u.w, 60, 'url(#tile)');
+      s += R(x + 3, floor - 10, u.w - 6, 10, P.edge);
+      s += R(x, lt + 4, u.w, u.h - 14, P.carcass);
+      let dk = 0;
+      l.cw.forEach((w, c) => {
+        if (c === l.tall) return;
+        const cx = colX(c), f = { x: cx + .2, y: lt + 4.3, w: w - .4, h: u.h - 14 - .6 }, t = l.lt[c];
+        if (t === 'stack' || t === 'pans') {
+          const hs = t === 'stack' ? l.dh : split(u.h - 14, [.45, .55]);
+          let yy = f.y;
+          hs.forEach(h => {
+            const fr = { x: f.x, y: yy, w: f.w, h: h - .4 };
+            s += front(fr, P) + handle(d.handle, fr, 'drawer', null, P);
+            if (t === 'stack' && fr.h > fs * 1.1) s += `<text x="${fr.x + fr.w - 1.5}" y="${fr.y + fr.h - 1.5}" font-size="${fs * .55}" text-anchor="end" fill="${tin}" opacity=".6">${fmt(h)}</text>`;
+            yy += h;
+          });
+        } else if (t === 'open') s += openShelf(f, P);
+        else {
+          if (t === 'doorTop') { const fr = { x: f.x, y: f.y, w: f.w, h: 15 - .4 }; s += front(fr, P) + handle(d.handle, fr, 'drawer', null, P); f.y += 15; f.h -= 15; }
+          const hg = dk++ % 2 === 0 ? 'L' : 'R';
+          s += front(f, P) + handle(d.handle, f, t === 'doorTop' && d.handle === 'gola' ? 'drawer' : 'doorLower', hg, P);
+        }
+      });
+      // counter (not over the tall unit)
+      let pcs = [[x, x + u.w]];
+      if (l.tall >= 0) { const tx = colX(l.tall), tw = l.cw[l.tall]; pcs = [[x, tx], [tx + tw, x + u.w]].filter(([a, b]) => b - a > .5); }
+      pcs.forEach(([a, b]) => s += R(a - (a === x ? 1 : 0), lt, b - a + (a === x ? 1 : 0) + (b === x + u.w ? 1 : 0), 4, P.counter, 'rx=".4"'));
+    }
+    if (d.hasU) {
+      const ub = both ? floor - u.h - 60 : floor, uh = both ? u.uh : u.h, ut = ub - uh;
+      s += R(x, ut, u.w, uh, P.carcass);
+      let dk = 0;
+      l.cw.forEach((w, c) => {
+        if (c === l.tall) return;
+        const f = { x: colX(c) + .2, y: ut + .2, w: w - .4, h: uh - .4 };
+        s += upperFront(l.ut[c], f, P, d, lc, dk++ % 2 === 0 ? 'L' : 'R', l.tr);
+      });
+    }
+    if (l.tall >= 0) {
+      const tx = colX(l.tall), tw = l.cw[l.tall], top = floor - u.h - 60 - u.uh, hh = floor - 10 - top;
+      s += R(tx + 1.5, floor - 10, tw - 3, 10, P.edge) + R(tx, top, tw, hh, P.carcass);
+      const topH = Math.round(hh * .42), hg = l.tall === 0 ? 'L' : 'R';
+      const f1 = { x: tx + .2, y: top + .2, w: tw - .4, h: topH - .4 }, f2 = { x: tx + .2, y: top + topH + .2, w: tw - .4, h: hh - topH - .4 };
+      s += front(f1, P) + handle(d.handle, f1, 'doorUpper', hg, P) + front(f2, P) + handle(d.handle, f2, 'doorLower', hg, P);
+    }
+    l.cw.forEach((w, c) => { const cx = colX(c); s += T(cx + w / 2, mt - fs * .55, fmt(w), fs * .75, 'fill="#5e574d"'); s += `<line x1="${cx}" y1="${mt - fs * 1.3}" x2="${cx}" y2="${mt - fs * .2}" stroke="#c9c1b4" stroke-width=".3"/>`; });
+    s += `<line x1="${x + u.w}" y1="${mt - fs * 1.3}" x2="${x + u.w}" y2="${mt - fs * .2}" stroke="#c9c1b4" stroke-width=".3"/>`;
+    s += hDim(x, x + u.w, mt - fs * 2.1, fs) + T(x + u.w / 2, mt - fs * 2.5, fmt(u.w) + ' سم', fs * .9, 'font-weight="700" fill="#3b352d"');
+    if (U.length > 1) s += T(x + u.w / 2, floor + fs * 2, 'الوحدة ' + (ui + 1), fs * .85, 'fill="#7a7368"');
+    x += u.w + gap;
+  });
+  if (d.hasL) s += `<line x1="${ml - 4}" y1="${floor}" x2="${ml + totW + 4}" y2="${floor}" stroke="#777" stroke-width=".6"/>`;
+  const u0 = U[0], xr = ml + totW + fs * 1.2;
+  if (both) {
+    s += vDim(xr, floor - u0.h, floor, fs, fmt(u0.h));
+    s += vDim(xr, floor - u0.h - 60, floor - u0.h, fs, '60');
+    s += vDim(xr, floor - u0.h - 60 - u0.uh, floor - u0.h - 60, fs, fmt(u0.uh));
+  } else s += vDim(xr, floor - u0.h, floor, fs, fmt(u0.h));
+  return svgWrap(VW, VH, s);
+}
+function kSummary(d) {
+  const map = new Map(), notes = [...d.notes];
+  const add = (kind, w, h) => { const k = kind + '|' + fmt(w) + '|' + fmt(h); map.set(k, (map.get(k) || 0) + 1); };
+  const both = d.hasL && d.hasU;
+  d.units.forEach((u, ui) => {
+    const l = d.lay[ui], tag = d.units.length > 1 ? ` (وحدة ${ui + 1})` : '', fh = u.h - 14;
+    if (l.note) notes.push(l.note + tag);
+    if (d.hasL) l.cw.forEach((w, c) => {
+      if (c === l.tall) return;
+      const t = l.lt[c];
+      if (t === 'stack') l.dh.forEach(h => add('وش درج', w, h));
+      else if (t === 'pans') split(fh, [.45, .55]).forEach(h => add('وش درج كبير', w, h));
+      else if (t === 'open') add('رف مفتوح سفلي', w, fh);
+      else { if (t === 'doorTop') add('وش درج', w, 15); add('ضلفة سفلي', w, fh - (t === 'doorTop' ? 15 : 0)); if (w > 60) notes.push(`ضلفة سفلي عرضها ${fmt(w)} سم${tag} — يفضّل تقسيمها لضلفتين`); }
+    });
+    if (d.hasU) {
+      const uh = both ? u.uh : u.h;
+      l.cw.forEach((w, c) => {
+        if (c === l.tall) return;
+        const t = l.ut[c];
+        if (t === 'open') add('رف مفتوح علوي', w, uh);
+        else if (t === 'flap') add('قلاب علوي', w, uh);
+        else if (t === 'glass') add('ضلفة زجاج علوي', w, uh);
+        else if (t === 'split' || t === 'splitGlass') { add(t === 'splitGlass' ? 'ضلفة زجاج علوي (فوق)' : 'ضلفة علوي (فوق)', w, uh - l.tr); add('ضلفة علوي صغيرة (تحت)', w, l.tr); }
+        else add('ضلفة علوي', w, uh);
+      });
+    }
+    if (l.tall >= 0) { const hh = u.h + 60 + u.uh - 10, th = Math.round(hh * .42); add('ضلفة دولاب طويل (فوق)', l.cw[l.tall], th); add('ضلفة دولاب طويل (تحت)', l.cw[l.tall], hh - th); }
+  });
+  if (d.hasL) notes.unshift('ارتفاع وشوش السفلي = الارتفاع − 10 سم وزرة − 4 سم رخامة');
+  notes.push('العلوي فيه ضلف أو زجاج أو قلاب أو رف مفتوح بس — مافيش أدراج في العلوي');
+  notes.push('المقاسات صافي الفتحة قبل خصم الفواصل بين الوشوش (حوالي 3 مم)');
+  let rows = '';
+  [...map.entries()].forEach(([k, c]) => { const [kind, w, h] = k.split('|'); rows += `<tr><td>${kind}</td><td class="n">${w} × ${h}</td><td class="n">${c}</td></tr>`; });
+  return `<table><tr><th>القطعة</th><th>المقاس (عرض × ارتفاع) سم</th><th>العدد</th></tr>${rows}</table>
+    <table><tr><th>اللون</th><td>${d.P.name}</td></tr><tr><th>المقابض</th><td>${HANDLES[d.handle]}</td></tr><tr><th>شكل الوش</th><td>${STYLEN[d.style]}</td></tr></table>
+    <ul class="notes">${notes.map(n => `<li>${n}</li>`).join('')}</ul>`;
+}
+
+/* =====================================================
+   KITCHEN — FULL WRAP (مطبخ لف)
+   ===================================================== */
+const WN = ['أ', 'ب', 'ج', 'د'];
+const SHAPES = { L: ['top', 'right'], U: ['left', 'top', 'right'], O: ['top', 'right', 'bottom', 'left'] };
+const DIRV = { top: [1, 0], right: [0, 1], bottom: [-1, 0], left: [0, -1] };
+// الوحدات العلوية مسموح فيها بس: ضلف، زجاج، قلاب، رف مفتوح — ممنوع أدراج تمامًا
+const UPPER_TYPES = ['door', 'glass', 'flap', 'open'];
+function wRenderWalls() {
+  const sh = $('#wShape').value, n = SHAPES[sh].length;
+  const old = [...document.querySelectorAll('#wWalls input')].map(i => i.value);
+  const def = [300, 250, 300, 250];
+  $('#wWalls').innerHTML = Array.from({ length: n }, (_, i) => `<label>حائط ${WN[i]} (سم)<input type="number" id="wL${i}" value="${old[i] ?? def[i]}" inputmode="decimal"></label>`).join('');
+  $('#wHint').textContent = { L: 'أ = الحائط الأول، ب = الحائط اللي بعده (مع عقارب الساعة)', U: 'أ = الحائط الشمال، ب = الحائط اللي في الوش، ج = الحائط اليمين', O: 'أ، ب، ج، د بالترتيب مع عقارب الساعة — باب المطبخ في الحائط د' }[sh];
+  $('#wDoorBox').style.display = sh === 'O' ? '' : 'none';
+}
+const snap = v => Math.round(v * 2) / 2;
+function gapsOf(items, a, b) {
+  const its = items.filter(x => x.s0 >= a - .01 && x.s1 <= b + .01).sort((p, q) => p.s0 - q.s0);
+  const out = []; let x = a;
+  its.forEach(it => { if (it.s0 > x + .01) out.push([x, it.s0]); x = Math.max(x, it.s1); });
+  if (b > x + .01) out.push([x, b]);
+  return out;
+}
+function fillGap(arr, a, b, t, kind) {
+  const len = b - a; if (len < .5) return;
+  if (len < 15) { arr.push({ type: 'filler', s0: a, s1: b }); return; }
+  if (len < 30) { arr.push({ type: kind === 'low' ? 'bottle' : 'uOpen', s0: a, s1: b }); return; }
+  const k = Math.max(1, Math.round(len / t)); const ws = split(len, Array(k).fill(1)); let x = a;
+  ws.forEach(v => { arr.push({ type: 'door', s0: x, s1: x + v }); x += v; });
+}
+function wrapLayout(W, o) {
+  const { sw, stw, fw } = W;
+  const walls = W.Ls.map(L => ({ L, low: [], up: [], segs: [], door: null, sK: 'open', eK: 'open' }));
+  W.corners.forEach(([i, j], c) => { const own = o.owners[c] === 'prev' ? i : j; walls[i].eK = own === i ? 'own' : 'blk'; walls[j].sK = own === j ? 'own' : 'blk'; });
+  walls.forEach((w, i) => {
+    let raw;
+    if (W.sh === 'O' && i === 3) { const d0 = W.doorPos === 'start' ? 10 : W.doorPos === 'end' ? snap(w.L - W.door - 10) : snap((w.L - W.door) / 2), d1 = d0 + W.door; w.door = [d0, d1]; raw = [[0, d0, w.sK, 'open'], [d1, w.L, 'open', w.eK]]; }
+    else raw = [[0, w.L, w.sK, w.eK]];
+    w.segs = raw.map(([a, b, aK, bK]) => ({ a, b, aK, bK, la: a, lb: b, ua: a, ub: b }));
+  });
+  // a tiny wall piece beside the door can't take cabinets: drop it and free the neighbouring corner
+  if (W.sh === 'O') {
+    const d = walls[3];
+    d.segs = d.segs.filter((g, gi) => {
+      if (g.b - g.a >= 100) return true;
+      if (gi === 0) walls[2].segs.forEach(q => { if (q.bK !== 'open') q.bK = 'open'; });
+      else walls[0].segs.forEach(q => { if (q.aK !== 'open') q.aK = 'open'; });
+      return false;
+    });
+  }
+  for (const w of walls) for (const g of w.segs) {
+    if (g.aK !== 'open') {
+      w.low.push({ type: 'blind', s0: g.a, s1: g.a + 60 }); w.up.push({ type: 'blind', s0: g.a, s1: g.a + 35 }); g.la += 60; g.ua += 35;
+      if (g.aK === 'own') { w.low.push({ type: 'door', s0: g.la, s1: g.la + 40, corner: 1 }); g.la += 40; w.up.push({ type: 'door', s0: g.ua, s1: g.ua + 30, corner: 1 }); g.ua += 30; }
+    }
+    if (g.bK !== 'open') {
+      w.low.push({ type: 'blind', s0: g.b - 60, s1: g.b }); w.up.push({ type: 'blind', s0: g.b - 35, s1: g.b }); g.lb -= 60; g.ub -= 35;
+      if (g.bK === 'own') { w.low.push({ type: 'door', s0: g.lb - 40, s1: g.lb, corner: 1 }); g.lb -= 40; w.up.push({ type: 'door', s0: g.ub - 30, s1: g.ub, corner: 1 }); g.ub -= 30; }
+    }
+    if (g.lb - g.la < 0 || g.ub - g.ua < 0) return null;
+  }
+  // fridge at an open end
+  const ends = [];
+  walls.forEach((w, wi) => w.segs.forEach(g => { if (g.aK === 'open') ends.push([wi, g, 'a']); if (g.bK === 'open') ends.push([wi, g, 'b']); }));
+  if (o.fi >= ends.length) return null;
+  if (o.fi >= 0) {
+    const [wi, g, side] = ends[o.fi];
+    if (g.lb - g.la < fw) return null;
+    const s0 = side === 'a' ? g.la : g.lb - fw;
+    walls[wi].low.push({ type: 'fridge', s0, s1: s0 + fw }); walls[wi].up.push({ type: 'fridgeTop', s0, s1: s0 + fw });
+    if (side === 'a') { g.la += fw; g.ua = Math.max(g.ua, s0 + fw); } else { g.lb -= fw; g.ub = Math.min(g.ub, s0); }
+  }
+  // sink & stove
+  const big = wi => walls[wi].segs.reduce((m, g) => (!m || g.lb - g.la > m.lb - m.la) ? g : m, null);
+  let sink, stove;
+  if (o.si === o.ti) {
+    const g = big(o.si); if (!g) return null;
+    const a = g.la, b = g.lb, len = b - a;
+    const f = [[.3, .72], [.72, .3], [.22, .65]][o.sp];
+    sink = { s0: snap(a + len * f[0] - sw / 2) }; stove = { s0: snap(a + len * f[1] - stw / 2) };
+    sink.s1 = sink.s0 + sw; stove.s1 = stove.s0 + stw;
+    if (sink.s0 < a || sink.s1 > b || stove.s0 < a + 30 || stove.s1 > b - 30) return null;
+    if (!(stove.s0 >= sink.s1 + 40 || sink.s0 >= stove.s1 + 40)) return null;
+  } else {
+    const gs = big(o.si), gt = big(o.ti); if (!gs || !gt) return null;
+    const fs2 = [.5, .35, .65][o.sp];
+    sink = { s0: snap(gs.la + (gs.lb - gs.la) * fs2 - sw / 2) }; sink.s1 = sink.s0 + sw;
+    stove = { s0: snap((gt.la + gt.lb) / 2 - stw / 2) }; stove.s1 = stove.s0 + stw;
+    if (sink.s0 < gs.la || sink.s1 > gs.lb || stove.s0 < gt.la + 30 || stove.s1 > gt.lb - 30) return null;
+  }
+  walls[o.si].low.push({ type: 'sink', ...sink });
+  walls[o.ti].low.push({ type: 'stove', ...stove });
+  walls[o.ti].up.push({ type: 'hood', ...stove });
+  // drawer unit = one column (صف واحد) next to the stove
+  if (W.dr) {
+    const w = walls[o.ti], g = w.segs.find(q => stove.s0 >= q.la && stove.s1 <= q.lb);
+    const inSeg = w.low.filter(x => x.s0 >= g.la - .01 && x.s1 <= g.lb + .01 && x !== stove);
+    let placed = false;
+    const sides = o.ds === 'left' ? ['left', 'right'] : ['right', 'left'];
+    for (const sd of sides) {
+      if (placed) break;
+      if (sd === 'left') { const lo = Math.max(g.la, ...inSeg.filter(x => x.s1 <= stove.s0 + .01).map(x => x.s1)); const gap = stove.s0 - lo; const dw = gap >= 60 ? 60 : gap >= 45 ? 45 : 0; if (dw) { w.low.push({ type: 'drawers', s0: stove.s0 - dw, s1: stove.s0 }); placed = true; } }
+      else { const hi = Math.min(g.lb, ...inSeg.filter(x => x.s0 >= stove.s1 - .01).map(x => x.s0)); const gap = hi - stove.s1; const dw = gap >= 60 ? 60 : gap >= 45 ? 45 : 0; if (dw) { w.low.push({ type: 'drawers', s0: stove.s1, s1: stove.s1 + dw }); placed = true; } }
+    }
+    if (!placed) {
+      let best = null;
+      walls.forEach(w2 => w2.segs.forEach(g2 => gapsOf(w2.low, g2.la, g2.lb).forEach(([a, b]) => { if (b - a >= 45 && (!best || b - a > best.b - best.a)) best = { w: w2, a, b }; })));
+      if (!best) return null;
+      const dw = best.b - best.a >= 60 ? 60 : 45; best.w.low.push({ type: 'drawers', s0: best.a, s1: best.a + dw });
+    }
+  }
+  // fill the rest
+  for (const w of walls) for (const g of w.segs) {
+    gapsOf(w.low, g.la, g.lb).forEach(([a, b]) => fillGap(w.low, a, b, o.t, 'low'));
+    gapsOf(w.up, g.ua, g.ub).forEach(([a, b]) => fillGap(w.up, a, b, o.t, 'up'));
+  }
+  // no drawer unit → drawers distributed over the kitchen (درج فوق الضلف)
+  if (!W.dr && W.h - 14 >= 45) {
+    let k = 0;
+    walls.forEach(w => {
+      const fills = w.low.filter(x => x.type === 'door' && !x.corner).sort((p, q) => p.s0 - q.s0);
+      fills.forEach((x, idx) => {
+        const on = o.ds === 'all' || (o.ds === 'alt' && k % 2 === 0) || (o.ds === 'ends' && (idx === 0 || idx === fills.length - 1));
+        if (on) x.top = 1; k++;
+      });
+    });
+  }
+  walls.forEach(w => { w.low.sort((p, q) => p.s0 - q.s0); w.up.sort((p, q) => p.s0 - q.s0); });
+  return walls;
+}
+function wGenerate() {
+  const sh = $('#wShape').value, seq = SHAPES[sh], nW = seq.length;
+  const Ls = seq.map((_, i) => num($('#wL' + i).value));
+  const h = num($('#wH').value), uh = num($('#wUh').value), sw = num($('#wSink').value), stw = +$('#wStove').value;
+  const fr = $('#wFridge').checked, fw = num($('#wFw').value), door = num($('#wDoor').value);
+  const dr = $('#wDr').checked, dn = Math.min(8, parseInt($('#wDn').value) || 0);
+  const errs = [];
+  Ls.forEach((L, i) => { if (!L || L < 100) errs.push(`حائط ${WN[i]}: اكتب طول صحيح (100 سم أو أكتر)`); });
+  if (!h || h < 60) errs.push('اكتب ارتفاع السفلي');
+  if (!uh || uh < 30) errs.push('اكتب ارتفاع العلوي');
+  if (!sw || sw < 40) errs.push('اكتب عرض وحدة الحوض');
+  if (fr && (!fw || fw < 50)) errs.push('اكتب عرض مكان الثلاجة');
+  if (sh === 'O' && (!door || door < 60 || (Ls[3] && door > Ls[3] - 40))) errs.push('عرض الباب مش مناسب لطول الحائط د');
+  if (dr && dn < 1) errs.push('اكتب عدد الأدراج');
+  if (dr && h && h - 14 < dn * 8) errs.push('الارتفاع مش كفاية لعدد الأدراج ده');
+  if (errs.length) { $('#kErr').innerHTML = `<div class="err">${errs.join('<br>')}</div>`; return; }
+  const starts = []; let p = sh === 'U' ? [0, Ls[0]] : [0, 0];
+  seq.forEach((k, i) => { starts.push(p.slice()); const dv = DIRV[k]; p = [p[0] + dv[0] * Ls[i], p[1] + dv[1] * Ls[i]]; });
+  const corners = []; for (let i = 0; i < nW - 1; i++) corners.push([i, i + 1]); if (sh === 'O') corners.push([3, 0]);
+  const doorPos = $('#wDoorPos').value;
+  const W = { sh, seq, Ls, h, uh, sw, stw, fr, fw, door, doorPos, dr, dn, starts, corners, nW };
+  const ownerPats = corners.length === 1 ? [['prev'], ['next']] : corners.length === 2 ? [['prev', 'prev'], ['next', 'next'], ['prev', 'next'], ['next', 'prev']] : [['prev', 'prev', 'prev', 'prev'], ['next', 'next', 'next', 'next'], ['prev', 'next', 'prev', 'next'], ['next', 'prev', 'next', 'prev']];
+  const FR = fr ? [0, 1, 2, 3] : [-1];
+  const DS = dr ? ['left', 'right'] : ['alt', 'all', 'ends'];
+  const seen = new Set(), list = [];
+  for (const owners of ownerPats) for (let si = 0; si < nW; si++) for (let ti = 0; ti < nW; ti++) for (const fi of FR) for (const t of [45, 60, 80]) for (const sp of [0, 1, 2]) for (const ds of DS) {
+    const lay = wrapLayout(W, { owners, si, ti, fi, t, sp, ds });
+    if (!lay) continue;
+    const sig = JSON.stringify(lay.map(w => [w.low.map(x => x.type[0] + (x.top ? 't' : '') + fmt(x.s0)), w.up.map(x => x.type[0] + fmt(x.s0))]));
+    if (seen.has(sig)) continue; seen.add(sig);
+    list.push({ walls: lay, o: { owners, si, ti, fi, t, ds } });
+  }
+  if (!list.length) { $('#kErr').innerHTML = `<div class="err">المساحة مش كفاية تحط الحوض والبوتاجاز${fr ? ' والثلاجة' : ''}${dr ? ' ووحدة الأدراج' : ''}. جرّب تكبّر أطوال الحيطان أو تصغّر المقاسات.</div>`; return; }
+  $('#kErr').innerHTML = '';
+  const seed = hash(JSON.stringify([sh, Ls, h, uh, sw, stw, fr, fw, door, doorPos, dr, dn]));
+  const r = seeded(seed + 7);
+  const STY = ['flat', 'shaker', 'vgroove', 'hgroove'], UPS = ['doors', 'glass', 'open', 'flap', 'mixed'], DIS = ['equal', 'graduated', 'deepBottom'];
+  const first = list.shift();
+  const pool = [first, ...shuffle(list, seed)];
+  const cands = [];
+  pool.forEach((x, i) => {
+    const n = i === 0 ? 1 : 3; // كل ترتيب بشكلين/تلاتة مختلفين للوش والعلوي
+    const usedS = new Set();
+    for (let k = 0; k < n; k++) {
+      const style = i === 0 ? 'flat' : STY[Math.floor(r() * 4)], up = i === 0 ? 'doors' : UPS[Math.floor(r() * 5)], dist = DIS[Math.floor(r() * 3)];
+      if (usedS.has(style + up)) continue; usedS.add(style + up);
+      const fw2 = x.walls.findIndex(w => w.low.some(q => q.type === 'fridge'));
+      const labels = [{ L: 'مطبخ L', U: 'مطبخ U', O: 'مطبخ لف 4 حيطان' }[sh], STYLEN[style], `الحوض على حائط ${WN[x.o.si]}`, `البوتاجاز على حائط ${WN[x.o.ti]}`];
+      if (fw2 >= 0) labels.push(`الثلاجة على حائط ${WN[fw2]}`);
+      labels.push({ 45: 'وحدات ضيقة', 60: 'وحدات متوسطة', 80: 'وحدات عريضة' }[x.o.t]);
+      labels.push(dr ? 'وحدة أدراج صف واحد جنب البوتاجاز' : { alt: 'أدراج متوزعة (وحدة ووحدة)', all: 'درج فوق كل وحدة', ends: 'أدراج على أطراف كل حائط' }[x.o.ds]);
+      labels.push(UPN[up]);
+      cands.push({ ...x, W, style, up, dist, labels, wrap: true, notes: [],
+        f: { own: x.o.owners.join(), si: x.o.si, ti: x.o.ti, fr: fw2 + '' + x.o.fi, t: x.o.t, ds: x.o.ds, style, up, lay: JSON.stringify(x.walls.map(w => w.low.map(q => q.type[0] + fmt(q.s0)))) } });
+    }
+  });
+  const dfn = (a, b) => (a.f.si !== b.f.si ? 3 : 0) + (a.f.ti !== b.f.ti ? 3 : 0) + (a.f.fr !== b.f.fr ? 2 : 0) + (a.f.own !== b.f.own ? 1.5 : 0) +
+    (a.f.t !== b.f.t ? 2 : 0) + (a.f.ds !== b.f.ds ? 1.5 : 0) + (a.f.style !== b.f.style ? 2 : 0) + (a.f.up !== b.f.up ? 2.5 : 0) + (a.f.lay !== b.f.lay ? 1 : 0);
+  runViewer('k', paint(diverseSelect(cands, 100, dfn)));
+}
+/* mode of an upper module — only UPPER_TYPES are ever returned */
+function upMode(d, w, it) {
+  if (it.corner) return 'door';
+  const hood = w.up.find(x => x.type === 'hood');
+  const nearHood = hood && (Math.abs(it.s1 - hood.s0) < .6 || Math.abs(it.s0 - hood.s1) < .6);
+  const mods = w.up.filter(x => x.type === 'door' && !x.corner);
+  const isEnd = it === mods[0] || it === mods[mods.length - 1];
+  let m = 'door';
+  if (d.up === 'glass') m = 'glass';
+  else if (d.up === 'flap') m = 'flap';
+  else if (d.up === 'mixed') m = nearHood ? 'glass' : 'door';
+  else if (d.up === 'open') m = isEnd ? 'open' : 'door';
+  return UPPER_TYPES.includes(m) ? m : 'door';
+}
+function fridgeSVG(x, floor, ww, fs) {
+  const y = floor - 185;
+  return R(x + .5, y, ww - 1, 185, '#dde1e4', 'rx="2" stroke="#9aa0a5" stroke-width=".5"') +
+    `<line x1="${x + .5}" y1="${y + 62}" x2="${x + ww - .5}" y2="${y + 62}" stroke="#9aa0a5" stroke-width=".5"/>` +
+    R(x + ww - 5, y + 40, 1.4, 16, '#8a9096', 'rx=".7"') + R(x + ww - 5, y + 70, 1.4, 30, '#8a9096', 'rx=".7"') +
+    T(x + ww / 2, y + 125, 'ثلاجة', fs * .8, 'fill="#6b7177"');
+}
+function stoveSVG(x, fy, ww, fh) {
+  let s = R(x + .2, fy, ww - .4, fh, '#cfd3d6', 'stroke="#8a9096" stroke-width=".4"') + R(x + .2, fy, ww - .4, 8, '#2b2b2b');
+  const k = ww > 75 ? 5 : 4; for (let i = 0; i < k; i++) s += `<circle cx="${x + ww * (i + 1) / (k + 1)}" cy="${fy + 4}" r="1.5" fill="#bbb"/>`;
+  s += R(x + 6, fy + 10.5, ww - 12, 1.2, '#7d8287', 'rx=".6"') + R(x + 5, fy + 14, ww - 10, fh - 30, '#3a3f44', 'rx="1.5"');
+  s += `<line x1="${x + .2}" y1="${fy + fh - 12}" x2="${x + ww - .2}" y2="${fy + fh - 12}" stroke="#8a9096" stroke-width=".4"/>`;
+  return s;
+}
+function drawWall(d, wi) {
+  FSTYLE = d.style;
+  const P = d.P, W = d.W, w = d.walls[wi], L = w.L, h = W.h, uh = W.uh, Ht = h + 60 + uh;
+  const fs = Math.max(4, Math.min(11, Math.max(L, Ht) / 34));
+  const mt = fs * 4.2, mb = fs * 2.2, ml = fs * 1.2, mr = fs * 4.8, floor = mt + Ht, lt = floor - h, ub = lt - 60, ut = ub - uh;
+  const X = v => ml + v, lc = P.dark ? 'rgba(255,255,255,.75)' : 'rgba(0,0,0,.45)';
+  let s = R(ml, mt, L, Ht, '#f5f2ec');
+  w.segs.forEach(g => s += R(X(g.a), ub, g.b - g.a, 60, 'url(#tile)'));
+  if (w.door) s += R(X(w.door[0]), floor - 210, w.door[1] - w.door[0], 210, '#fff', 'stroke="#8a8378" stroke-width=".6"') + T(X((w.door[0] + w.door[1]) / 2), floor - 105, 'باب', fs, 'fill="#8a8378"');
+  const after = []; let dk = 0;
+  const dh = drawerHeights(h - 14, W.dr ? W.dn : 3, d.dist, null).dh;
+  w.low.forEach(it => {
+    const x = X(it.s0), ww = it.s1 - it.s0, fy = lt + 4.3, fh = h - 14 - .6;
+    if (it.type === 'fridge') { s += fridgeSVG(x, floor, ww, fs); return; }
+    s += R(x + 1.5, floor - 10, ww - 3, 10, P.edge);
+    if (it.type === 'blind') { s += R(x, lt + 4, ww, h - 14, 'url(#hatch)', `stroke="${P.edge}" stroke-width=".3"`); return; }
+    s += R(x, lt + 4, ww, h - 14, P.carcass);
+    if (it.type === 'door' || it.type === 'sink') {
+      let y = fy, hh = fh;
+      if (it.top) { const fr = { x: x + .2, y, w: ww - .4, h: 15 - .4 }; s += front(fr, P) + handle(d.handle, fr, 'drawer', null, P); y += 15; hh -= 15; }
+      const k = ww > 60 ? 2 : 1;
+      for (let j = 0; j < k; j++) {
+        const f = { x: x + j * ww / k + .2, y, w: ww / k - .4, h: hh };
+        const hg = k === 2 ? (j ? 'R' : 'L') : (dk++ % 2 ? 'R' : 'L');
+        s += front(f, P) + handle(d.handle, f, it.top && d.handle === 'gola' ? 'drawer' : 'doorLower', hg, P);
+      }
+      if (it.type === 'sink') { const cx = x + ww / 2; after.push(R(cx - ww * .35, lt - .5, ww * .7, .7, '#8a9096') + `<path d="M${cx} ${lt} v-14 q0 -4 4 -4 h3 v3" fill="none" stroke="#8a9096" stroke-width="1.4" stroke-linecap="round"/>`); }
+    } else if (it.type === 'drawers') {
+      let yy = fy; dh.forEach(hv => { const fr = { x: x + .2, y: yy, w: ww - .4, h: hv - .4 }; s += front(fr, P) + handle(d.handle, fr, 'drawer', null, P); yy += hv; });
+    } else if (it.type === 'stove') { s += stoveSVG(x, fy, ww, fh); after.push(R(x + 3, lt - 1.2, ww - 6, 1.2, '#111')); }
+    else if (it.type === 'bottle') { const f = { x: x + .2, y: fy, w: ww - .4, h: fh }; s += front(f, P) + R(x + ww / 2 - .6, fy + 3, 1.2, 14, P.handle, 'rx=".6"'); }
+    else s += front({ x: x + .2, y: fy, w: ww - .4, h: fh }, P, 'flat');
+  });
+  w.segs.forEach(g => {
+    let pieces = [[g.a, g.b]];
+    w.low.filter(x => x.type === 'fridge').forEach(fz => { pieces = pieces.flatMap(([a, b]) => fz.s1 <= a || fz.s0 >= b ? [[a, b]] : [[a, fz.s0], [fz.s1, b]].filter(([p2, q]) => q - p2 > .5)); });
+    pieces.forEach(([a, b]) => s += R(X(a), lt, b - a, 4, P.counter));
+  });
+  s += after.join('');
+  w.up.forEach(it => {
+    const x = X(it.s0), ww = it.s1 - it.s0;
+    if (it.type === 'blind') { s += R(x, ut, ww, uh, 'url(#hatch)', `stroke="${P.edge}" stroke-width=".3"`); return; }
+    if (it.type === 'hood') {
+      s += `<path d="M${x} ${ub - 2} L${x + ww} ${ub - 2} L${x + ww * .8} ${ub - 16} L${x + ww * .2} ${ub - 16} Z" fill="#c3c8cc" stroke="#8a9096" stroke-width=".4"/>` +
+        R(x + ww * .33, ut, ww * .34, ub - 16 - ut, '#cfd3d6', 'stroke="#8a9096" stroke-width=".4"'); return;
+    }
+    if (it.type === 'fridgeTop') {
+      const hh = floor - 187 - ut; if (hh < 20) return;
+      const f = { x: x + .2, y: ut + .2, w: ww - .4, h: hh - .4 };
+      s += R(x, ut, ww, hh, P.carcass) + front(f, P) + flapLines(f, lc) + handle(d.handle, f, 'flap', null, P); return;
+    }
+    s += R(x, ut, ww, uh, P.carcass);
+    const f0 = { x: x + .2, y: ut + .2, w: ww - .4, h: uh - .4 };
+    if (it.type === 'uOpen') { s += openShelf(f0, P); return; }
+    if (it.type === 'filler') { s += front(f0, P, 'flat'); return; }
+    const m = upMode(d, w, it);
+    if (m === 'open') { s += openShelf(f0, P); return; }
+    const k = m === 'flap' ? (ww > 100 ? 2 : 1) : (ww > 60 ? 2 : 1);
+    for (let j = 0; j < k; j++) {
+      const f = { x: x + j * ww / k + .2, y: ut + .2, w: ww / k - .4, h: uh - .4 };
+      if (m === 'flap') s += front(f, P) + flapLines(f, lc) + handle(d.handle, f, 'flap', null, P);
+      else { const hg = k === 2 ? (j ? 'R' : 'L') : (dk++ % 2 ? 'R' : 'L'); s += front(f, P) + (m === 'glass' ? glass(f, P) : '') + handle(d.handle, f, 'doorUpper', hg, P); }
+    }
+  });
+  w.up.forEach(it => { if (it.type !== 'blind') s += T(X((it.s0 + it.s1) / 2), mt - fs * .55, fmt(it.s1 - it.s0), fs * .7, 'fill="#5e574d"'); });
+  w.low.forEach(it => { if (it.type !== 'blind') s += T(X((it.s0 + it.s1) / 2), floor + fs * 1.2, fmt(it.s1 - it.s0), fs * .7, 'fill="#5e574d"'); });
+  s += hDim(X(0), X(L), mt - fs * 2.1, fs) + T(X(L / 2), mt - fs * 2.5, `حائط ${WN[wi]} — ${fmt(L)} سم`, fs * .9, 'font-weight="700" fill="#3b352d"');
+  s += `<line x1="${ml - 4}" y1="${floor}" x2="${ml + L + 4}" y2="${floor}" stroke="#777" stroke-width=".6"/>`;
+  const xr = ml + L + fs * 1.2;
+  s += vDim(xr, lt, floor, fs, fmt(h)) + vDim(xr, ub, lt, fs, '60') + vDim(xr, ut, ub, fs, fmt(uh));
+  return svgWrap(L + ml + mr, Ht + mt + mb, s);
+}
+function drawPlan(d) {
+  const W = d.W, P = d.P;
+  const nrm = k => { const v = DIRV[k]; return [-v[1], v[0]]; };
+  const pt = (i, s2, dep) => { const st = W.starts[i], v = DIRV[W.seq[i]], n = nrm(W.seq[i]); return [st[0] + v[0] * s2 + n[0] * dep, st[1] + v[1] * s2 + n[1] * dep]; };
+  const poly = (i, s0, s1, d0, d1) => [pt(i, s0, d0), pt(i, s1, d0), pt(i, s1, d1), pt(i, s0, d1)].map(p => p.map(v => v.toFixed(1)).join(',')).join(' ');
+  const all = []; W.seq.forEach((_, i) => all.push(pt(i, 0, -15), pt(i, W.Ls[i], -15), pt(i, 0, 70), pt(i, W.Ls[i], 70)));
+  const xs = all.map(p => p[0]), ys = all.map(p => p[1]);
+  const minX = Math.min(...xs), maxX = Math.max(...xs), minY = Math.min(...ys), maxY = Math.max(...ys);
+  const fs = Math.max(8, Math.max(maxX - minX, maxY - minY) / 26), mx = fs * 8, my = fs * 3;
+  let s = '';
+  if (W.sh === 'O') s += `<polygon points="${W.seq.map((_, i) => pt(i, 0, 0).join(',')).join(' ')}" fill="#faf8f4"/>`;
+  d.walls.forEach((w, i) => {
+    const ws = w.door ? [[0, w.door[0]], [w.door[1], w.L]] : [[0, w.L]];
+    ws.forEach(([a, b]) => s += `<polygon points="${poly(i, a, b, -12, 0)}" fill="#5a544b"/>`);
+    if (w.door) { const dw = w.door[1] - w.door[0], hgP = pt(i, w.door[0], 0), e1 = pt(i, w.door[0], dw), e2 = pt(i, w.door[1], 0); s += `<line x1="${hgP[0]}" y1="${hgP[1]}" x2="${e1[0]}" y2="${e1[1]}" stroke="#8a8378" stroke-width="1.2"/><path d="M${e1[0]} ${e1[1]} Q ${pt(i, w.door[1], dw).join(' ')} ${e2[0]} ${e2[1]}" fill="none" stroke="#8a8378" stroke-width="1" stroke-dasharray="4 3"/>`; }
+    w.low.forEach(it => {
+      if (it.type === 'fridge') { s += `<polygon points="${poly(i, it.s0, it.s1, 0, 65)}" fill="#dde1e4" stroke="#8a9096" stroke-width="1"/>`; const c = pt(i, (it.s0 + it.s1) / 2, 32); s += T(c[0], c[1] + fs * .3, 'ثلاجة', fs * .75, 'fill="#555"'); return; }
+      s += `<polygon points="${poly(i, it.s0, it.s1, 0, 60)}" fill="${it.type === 'blind' ? '#e9e4da' : '#f1ece3'}" stroke="#9c9486" stroke-width=".8"/>`;
+      if (it.type === 'sink') s += `<polygon points="${poly(i, it.s0 + 8, it.s1 - 8, 12, 50)}" fill="#cfd9df" stroke="#8a9096" stroke-width="1"/>`;
+      if (it.type === 'stove') {
+        const ww = it.s1 - it.s0, pts = ww > 75 ? [[.2, .3], [.8, .3], [.5, .5], [.2, .7], [.8, .7]] : [[.3, .3], [.7, .3], [.3, .7], [.7, .7]];
+        pts.forEach(([a, b]) => { const c = pt(i, it.s0 + ww * a, 60 * b); s += `<circle cx="${c[0]}" cy="${c[1]}" r="7" fill="none" stroke="#333" stroke-width="1.4"/>`; });
+      }
+    });
+    w.up.forEach(it => {
+      if (it.type === 'blind') return;
+      s += `<polygon points="${poly(i, it.s0, it.s1, 0, it.type === 'hood' ? 50 : 35)}" fill="none" stroke="${it.type === 'hood' ? '#8a9096' : P.edge}" stroke-width=".8" stroke-dasharray="6 4"/>`;
+    });
+    const c = pt(i, w.L / 2, -12 - fs * 1.4);
+    s += T(c[0], c[1] + fs * .35, `حائط ${WN[i]} — ${fmt(w.L)}`, fs, 'font-weight="700" fill="#3b352d"');
+  });
+  return `<svg viewBox="${minX - mx} ${minY - my} ${maxX - minX + 2 * mx} ${maxY - minY + 2 * my}" direction="ltr" xmlns="http://www.w3.org/2000/svg" font-family="Segoe UI,Tahoma,Arial,sans-serif">${s}</svg>`;
+}
+function drawWrapAll(d) {
+  return `<div class="cap">المسقط من فوق (المتقطع = الوحدات العلوية)</div>${drawPlan(d)}` +
+    d.walls.map((_, i) => `<div class="cap" style="margin-top:10px">حائط ${WN[i]}</div>${drawWall(d, i)}`).join('');
+}
+function wSummary(d) {
+  const W = d.W, map = new Map();
+  const add = (k, w, h) => { const key = k + '|' + fmt(w) + '|' + fmt(h); map.set(key, (map.get(key) || 0) + 1); };
+  const NM = { door: 'دولاب ضلف', sink: 'وحدة حوض', stove: 'بوتاجاز', drawers: 'وحدة أدراج', fridge: 'ثلاجة', bottle: 'وحدة زجاجات', filler: 'فاصل' };
+  const dh = drawerHeights(W.h - 14, W.dr ? W.dn : 3, d.dist, null).dh;
+  let rows = '';
+  d.walls.forEach((w, i) => {
+    const lows = w.low.filter(x => x.type !== 'blind').map(x => `${x.corner ? 'دولاب ركنة' : NM[x.type]}${x.top ? ' + درج' : ''} (${fmt(x.s1 - x.s0)})`);
+    rows += `<tr><td>حائط ${WN[i]}<br><span class="n">${fmt(w.L)}</span></td><td>${lows.join('، ')}</td></tr>`;
+    w.low.forEach(x => {
+      const ww = x.s1 - x.s0;
+      if (x.type === 'door' || x.type === 'sink') { const k = ww > 60 ? 2 : 1; if (x.top) add('وش درج سفلي', ww, 15); for (let j = 0; j < k; j++) add('ضلفة سفلي', ww / k, W.h - 14 - (x.top ? 15 : 0)); }
+      else if (x.type === 'drawers') dh.forEach(hv => add('وش درج سفلي', ww, hv));
+      else if (x.type === 'bottle') add('وش وحدة زجاجات', ww, W.h - 14);
+    });
+    w.up.forEach(x => {
+      const ww = x.s1 - x.s0;
+      if (x.type === 'door') {
+        const m = upMode(d, w, x);
+        if (m === 'open') add('رف مفتوح علوي', ww, W.uh);
+        else if (m === 'flap') { const k = ww > 100 ? 2 : 1; for (let j = 0; j < k; j++) add('قلاب علوي', ww / k, W.uh); }
+        else { const k = ww > 60 ? 2 : 1; for (let j = 0; j < k; j++) add(m === 'glass' ? 'ضلفة زجاج علوي' : 'ضلفة علوي', ww / k, W.uh); }
+      } else if (x.type === 'uOpen') add('رف مفتوح علوي', ww, W.uh);
+      else if (x.type === 'fridgeTop') { const hh = W.h + 60 + W.uh - 187; if (hh >= 20) add('قلاب فوق الثلاجة', ww, hh); }
+    });
+  });
+  let crow = '';
+  [...map.entries()].forEach(([k, c]) => { const [n, w, h] = k.split('|'); crow += `<tr><td>${n}</td><td class="n">${w} × ${h}</td><td class="n">${c}</td></tr>`; });
+  const notes = [
+    'الأماكن المخططة = ركنة (الجزء اللي بيستخبى ورا وحدات الحائط التاني)',
+    'ارتفاع وشوش السفلي = الارتفاع − 10 سم وزرة − 4 سم رخامة',
+    'الوحدات العلوية فيها ضلف أو زجاج أو قلاب أو رف مفتوح بس — مافيش أدراج في العلوي',
+    'المقاسات صافي الفتحة قبل خصم الفواصل (حوالي 3 مم)'
+  ];
+  return `<table><tr><th>الحائط</th><th>الوحدات السفلية بالترتيب (من الشمال لليمين)</th></tr>${rows}</table>
+    <table><tr><th>القطعة</th><th>المقاس (عرض × ارتفاع) سم</th><th>العدد</th></tr>${crow}</table>
+    <table><tr><th>الحوض</th><td>${fmt(W.sw)} سم — حائط ${WN[d.o.si]}</td></tr><tr><th>البوتاجاز</th><td>${W.stw} سم — حائط ${WN[d.o.ti]} (وفوقه شفاط)</td></tr>${W.fr ? `<tr><th>الثلاجة</th><td>${fmt(W.fw)} سم</td></tr>` : ''}
+    <tr><th>اللون</th><td>${d.P.name}</td></tr><tr><th>المقابض</th><td>${HANDLES[d.handle]}</td></tr><tr><th>شكل الوش</th><td>${STYLEN[d.style]}</td></tr></table>
+    <ul class="notes">${notes.map(n => `<li>${n}</li>`).join('')}</ul>`;
+}
+
+wRenderWalls();
+$('#wShape').addEventListener('change', wRenderWalls);
+$('#wFridge').addEventListener('change', e => $('#wFwL').style.display = e.target.checked ? '' : 'none');
+$('#wDr').addEventListener('change', e => $('#wDnL').style.display = e.target.checked ? '' : 'none');
+
+/* =====================================================
+   DRESSING
+   ===================================================== */
+function dRenderDs() {
+  const dn = Math.max(1, Math.min(8, parseInt($('#dDn').value) || 1));
+  const old = [...document.querySelectorAll('#dDs input')].map(i => i.value);
+  let h = '';
+  for (let j = 0; j < dn; j++) h += `<label>درج ${j + 1}<input type="number" value="${old[j] ?? ''}" placeholder="تلقائي" inputmode="decimal"></label>`;
+  $('#dDs').innerHTML = h;
+}
+$('#dDn').addEventListener('change', dRenderDs);
+$('#dDr').addEventListener('change', e => $('#dDrBox').style.display = e.target.checked ? '' : 'none');
+$('#dTop').addEventListener('change', e => $('#dTopBox').style.display = e.target.checked ? '' : 'none');
+dRenderDs();
+
+const PN = { hangShoes: 'تعليق + جزامة', shelvesTight: 'أرفف متقاربة', long: 'تعليق طويل', double: 'تعليق مزدوج (قصير × 2)', shelves: 'أرفف', mixed: 'تعليق + أرفف', shoes: 'جزامة + أرفف', drawersHang: 'أدراج + تعليق' };
+const SETS = [
+  ['long', 'double', 'shelves', 'double'],
+  ['double', 'shelves', 'long', 'shoes'],
+  ['shelves', 'long', 'double', 'mixed'],
+  ['mixed', 'double', 'shelves', 'long'],
+  ['double', 'double', 'shelves', 'shoes'],
+  ['long', 'shelves', 'shoes', 'double'],
+  ['shelves', 'double', 'long', 'shelves'],
+  ['mixed', 'long', 'shoes', 'mixed'],
+  ['double', 'mixed', 'double', 'shelves'],
+  ['shoes', 'long', 'mixed', 'double']
+];
+function dGenerate() {
+  const W = num($('#dW').value), H = num($('#dH').value), D = num($('#dD').value), n = parseInt($('#dCols').value);
+  const door = $('#dDoor').value, dr = $('#dDr').checked, top = $('#dTop').checked, th = num($('#dTh').value);
+  let dn = parseInt($('#dDn').value) || 0;
+  const errs = [], notes = [];
+  if (!W || W < 40) errs.push('اكتب عرض صحيح (40 سم أو أكتر)');
+  if (!H || H < 120) errs.push('اكتب ارتفاع صحيح (120 سم أو أكتر)');
+  if (!n || n < 1) errs.push('اكتب عدد الصفوف');
+  else if (W && W / n < 30) errs.push('الأعمدة هتطلع ضيقة جدًا، قلل عدد الصفوف');
+  if (top && (!th || th < 20)) errs.push('اكتب ارتفاع السندرة');
+  let ds = null;
+  if (dr) {
+    if (dn < 1) errs.push('اكتب عدد الأدراج');
+    dn = Math.min(dn, 8);
+    const v = [...document.querySelectorAll('#dDs input')].slice(0, dn).map(i => num(i.value));
+    if (v.length === dn && v.every(x => x && x > 0)) ds = v;
+    else if (v.some(x => x)) notes.push('مقاسات الأدراج ناقصة، فالبرنامج حددها تلقائي');
+  }
+  const bodyH = H ? H - 8 - (top ? (th || 0) : 0) : 0;
+  if (H && top && bodyH < 100) errs.push('السندرة عالية جدًا بالنسبة للارتفاع الكلي');
+  if (errs.length) { $('#dErr').innerHTML = `<div class="err">${errs.join('<br>')}</div>`; return; }
+  $('#dErr').innerHTML = '';
+
+  const POS = dr ? ['right', 'left', 'center'] : ['-'];
+  const DIST = dr ? (ds ? ['custom'] : ['equal', 'graduated']) : ['-'];
+  const STY = door === 'hinged' ? ['flat', 'shaker', 'vgroove', 'mirror'] : door === 'sliding' ? ['flat', 'vgroove', 'mirror', 'hgroove'] : ['flat', 'shaker'];
+  const seedBase = hash([W, H, n, door, dr, dn, top, th].join('|'));
+  // column layouts: the fixed sets + many random combinations of interior types
+  const PT = ['long', 'double', 'shelves', 'mixed', 'shoes', 'hangShoes', 'shelvesTight'];
+  const HANGS = new Set(['long', 'double', 'mixed', 'hangShoes']);
+  const seqs = SETS.map(x => x.slice()); const rnd = seeded(seedBase);
+  const m = n - (dr ? 1 : 0);
+  for (let t = 0; t < 600 && seqs.length < 220; t++) {
+    const q = Array.from({ length: Math.max(1, m) }, () => PT[Math.floor(rnd() * PT.length)]);
+    if (!dr && !q.some(p => HANGS.has(p))) continue;
+    seqs.push(q);
+  }
+  const seen = new Set(), list = [];
+  for (const set of seqs) for (const style of STY) for (const pos of POS) for (const dist of DIST) for (const wm of ['equal', 'hangWide']) {
+    let di = -1; if (dr) di = pos === 'left' ? 0 : pos === 'right' ? n - 1 : Math.floor((n - 1) / 2);
+    let k = 0; const pats = Array.from({ length: n }, (_, c) => c === di ? 'drawersHang' : set[k++ % set.length]);
+    let wts = Array(n).fill(1), wmA = 'equal';
+    if (wm === 'hangWide' && n > 1) {
+      wts = pats.map(p => HANGS.has(p) ? 1.2 : p === 'drawersHang' ? 1 : .85);
+      if (wts.every(v => v === wts[0])) wts = Array(n).fill(1); else wmA = 'hangWide';
+    }
+    const cw = split(W, wts);
+    if (cw.some(v => v < 30)) continue;
+    let dh = null, dnote = '';
+    if (dr) {
+      if (ds) dh = ds.slice();
+      else if (dist === 'graduated') dh = Array.from({ length: dn }, (_, i) => 16 + i * 4);
+      else dh = Array(dn).fill(20);
+      const sum = dh.reduce((a, b) => a + b, 0), maxS = bodyH * .55;
+      if (sum > maxS) { dh = dh.map(v => Math.round(v * maxS / sum * 10) / 10); dnote = `مقاسات الأدراج اتصغّرت بنفس النسب عشان تسيب مكان للتعليق فوقها`; }
+    }
+    const sig = style + JSON.stringify([pats, dh, cw]);
+    if (seen.has(sig)) continue; seen.add(sig);
+    const labels = [door === 'open' && style === 'flat' ? 'أدراج سادة' : door === 'open' ? 'أدراج برواز' : STYLEN[style]];
+    if (dr && n > 1) labels.push(POSN[pos]);
+    if (dr) labels.push(ds ? DISTN.custom : dist === 'graduated' ? 'أدراج متدرجة' : 'أدراج متساوية');
+    if (wmA === 'hangWide') labels.push('أعمدة التعليق أعرض');
+    labels.push(...[...new Set(pats.filter(p => p !== 'drawersHang'))].map(p => PN[p]));
+    list.push({ cw, di, pats, dh, dnote, labels, style });
+  }
+  runViewer('d', fill50(list, seedBase, 100).map(d => ({ ...d, W, H, D: D || 60, n, door, top, th: top ? th : 0, notes })));
+}
+$('#dGo').onclick = dGenerate;
+
+function cClothes(x0, x1, y, len, seed) {
+  let s = ''; const n = Math.max(1, Math.floor((x1 - x0 - 4) / 6.5)), step = (x1 - x0 - 4) / n;
+  for (let i = 0; i < n; i++) {
+    const cx = x0 + 2 + step * (i + .5), L = Math.max(10, len * (.72 + ((i * 37 + seed * 11) % 28) / 100));
+    s += `<path d="M${cx} ${y + 1.2} l-2.6 3 h5.2 z" fill="none" stroke="#777" stroke-width=".3"/>` +
+      R(cx - 2.6, y + 4, 5.2, L - 4, CL[(i + seed) % CL.length], 'rx="1.2" opacity=".9"');
+  }
+  return s;
+}
+function cFolded(x0, x1, yb, room, seed) {
+  if (room < 6) return '';
+  let s = ''; const n = Math.max(1, Math.floor((x1 - x0) / 24)), k = Math.min(3, Math.floor((room - 2) / 4.5));
+  for (let i = 0; i < n; i++) for (let j = 0; j < k; j++)
+    s += R(x0 + 2 + i * (x1 - x0 - 4) / n, yb - 4.3 * (j + 1), Math.min(18, (x1 - x0 - 4) / n - 2), 4, CL[(i * 3 + j + seed) % CL.length], 'rx=".8" opacity=".85"');
+  return s;
+}
+function dContent(p, x0, x1, y0, y1, P, seed, dh, hType) {
+  const st = { shelves: 0, rails: 0, drawers: [], shoe: 0 }; let s = ''; const ih = y1 - y0, w = x1 - x0;
+  const shelf = y => { s += R(x0, y, w, 1.8, P.carcass, `stroke="${P.edge}" stroke-width=".2"`); st.shelves++; };
+  const rail = (y, len) => { s += R(x0 + 1, y, w - 2, 1.2, '#9a9a9a', 'rx=".6"') + cClothes(x0, x1, y, len, seed); st.rails++; };
+  const between = (a, b, sp = 36) => {
+    const k = Math.max(1, Math.round((b - a) / sp)), g = (b - a) / k;
+    for (let i = 1; i <= k; i++) { if (i < k) shelf(a + i * g); s += cFolded(x0, x1, a + i * g, g - 3, seed + i); }
+  };
+  if (p === 'double' && ih < 200) p = 'long';
+  if (p === 'long') {
+    const sy = y0 + Math.min(32, ih * .15); shelf(sy); s += cFolded(x0, x1, sy, sy - y0, seed);
+    const ry = sy + 6, len = Math.min(150, y1 - ry - 8); rail(ry, len);
+    if (y1 - (ry + len) > 40) { const by = ry + len + 6; shelf(by); s += cFolded(x0, x1, y1, y1 - by - 2, seed + 3); }
+  } else if (p === 'double') {
+    const sy = y0 + 30; shelf(sy); s += cFolded(x0, x1, sy, 28, seed);
+    const r1 = sy + 6, half = (y1 - r1) / 2; rail(r1, half - 10); rail(r1 + half, Math.min(half - 8, 100));
+  } else if (p === 'shelves') {
+    between(y0, y1, 36);
+  } else if (p === 'shelvesTight') {
+    between(y0, y1, 27);
+  } else if (p === 'hangShoes') {
+    const zone = Math.min(50, ih * .25), zt = y1 - zone; shelf(zt);
+    const k = Math.max(1, Math.floor(zone / 22));
+    for (let i = 0; i < k; i++) {
+      const y = zt + 6 + i * 22;
+      s += `<line x1="${x0}" y1="${y + 12}" x2="${x1}" y2="${y + 5}" stroke="${P.edge}" stroke-width="1"/>`;
+      const mm = Math.max(1, Math.floor(w / 14));
+      for (let j = 0; j < mm; j++) { const sx = x0 + 3 + j * (w - 6) / mm; const sy2 = y + 12 - (sx - x0) / w * 7; s += `<ellipse cx="${sx + 4}" cy="${sy2 - 2}" rx="4.2" ry="1.8" fill="${CL[(j + i + 5) % CL.length]}" opacity=".9"/>`; }
+      st.shoe++;
+    }
+    const sy = y0 + 30; shelf(sy); s += cFolded(x0, x1, sy, 28, seed);
+    const ry = sy + 6; rail(ry, Math.min(120, zt - ry - 8));
+  } else if (p === 'mixed') {
+    const sy = y0 + 30; shelf(sy); s += cFolded(x0, x1, sy, 28, seed);
+    const ry = sy + 6, len = Math.min(100, (y1 - ry) * .55); rail(ry, len);
+    const by = ry + len + 6; shelf(by); between(by, y1, 34);
+  } else if (p === 'shoes') {
+    const zone = Math.min(75, ih * .32), zt = y1 - zone; shelf(zt);
+    const k = Math.max(1, Math.floor(zone / 22));
+    for (let i = 0; i < k; i++) {
+      const y = zt + 6 + i * 22;
+      s += `<line x1="${x0}" y1="${y + 12}" x2="${x1}" y2="${y + 5}" stroke="${P.edge}" stroke-width="1"/>`;
+      const m = Math.max(1, Math.floor(w / 14));
+      for (let j = 0; j < m; j++) { const sx = x0 + 3 + j * (w - 6) / m; const sy2 = y + 12 - (sx - x0) / w * 7; s += `<ellipse cx="${sx + 4}" cy="${sy2 - 2}" rx="4.2" ry="1.8" fill="${CL[(j + i + 3) % CL.length]}" opacity=".9"/>`; }
+      st.shoe++;
+    }
+    between(y0, zt, 36);
+  } else if (p === 'drawersHang') {
+    const sum = dh.reduce((a, b) => a + b, 0), stTop = y1 - sum; let yy = stTop;
+    dh.forEach(h => {
+      const fr = { x: x0 + .3, y: yy + .2, w: w - .6, h: h - .4 };
+      s += front(fr, P, subStyle()) + handle(hType === 'gola' ? 'gola' : hType, fr, 'drawer', null, P);
+      st.drawers.push([w, h]); yy += h;
+    });
+    shelf(stTop - 1.8);
+    const sy = y0 + 30, ry = sy + 6, len = Math.min(110, stTop - ry - 10);
+    if (len > 40) { shelf(sy); s += cFolded(x0, x1, sy, 28, seed); rail(ry, len); }
+    else between(y0, stTop - 1.8, 34);
+  }
+  return { s, st, p };
+}
+function drawDressing(d, view) {
+  FSTYLE = d.style;
+  const P = d.P, W = d.W, H = d.H, t = 1.8;
+  const fs = Math.max(4, Math.min(11, Math.max(W, H) / 34));
+  const mt = fs * 4.2, mb = fs * 1.5, ml = fs * 1.2, mr = fs * 4.8;
+  const VW = W + ml + mr, VH = H + mt + mb, floor = mt + H;
+  const bodyTop = mt + d.th, bodyBot = floor - 8;
+  const lc = P.dark ? 'rgba(255,255,255,.55)' : 'rgba(0,0,0,.42)';
+  let s = R(ml, mt, W, H - 8, P.carcass, `stroke="${P.edge}" stroke-width=".4"`) + R(ml + 2, floor - 8, W - 4, 8, P.edge);
+  const stats = [];
+  const inside = view === 'in' || d.door === 'open';
+  let cx = ml;
+  if (inside) {
+    d.cw.forEach((w, c) => {
+      const x0 = cx + (c === 0 ? t : t / 2), x1 = cx + w - (c === d.n - 1 ? t : t / 2);
+      const y0 = bodyTop + t, y1 = bodyBot - t;
+      s += R(x0, y0, x1 - x0, y1 - y0, P.inner);
+      const r = dContent(d.pats[c], x0, x1, y0, y1, P, c * 3 + 1, d.dh, d.handle);
+      s += r.s; stats.push({ ...r.st, p: r.p, w: x1 - x0 });
+      if (d.top) {
+        const ty0 = mt + t, ty1 = bodyTop;
+        s += R(x0, ty0, x1 - x0, ty1 - ty0, P.inner);
+        const bw = Math.min(26, (x1 - x0 - 6) / 2);
+        for (let i = 0; i < 2; i++) s += R(x0 + 3 + i * (bw + 2), ty1 - Math.min(20, ty1 - ty0 - 4), bw, Math.min(20, ty1 - ty0 - 4), i ? '#c9b79c' : '#b9a588', 'rx="1" opacity=".85"');
+      }
+      if (c > 0) s += R(cx - t / 2, mt, t, bodyBot - mt, P.carcass, `stroke="${P.edge}" stroke-width=".2"`);
+      cx += w;
+    });
+    if (d.top) s += R(ml, bodyTop, W, t, P.carcass, `stroke="${P.edge}" stroke-width=".2"`);
+  } else {
+    // body doors
+    if (d.door === 'hinged') {
+      let gi = 0;
+      d.cw.forEach((w, c) => {
+        const k = w > 65 ? 2 : 1, dw = w / k;
+        for (let j = 0; j < k; j++) {
+          const f = { x: cx + j * dw + .2, y: bodyTop + .2, w: dw - .4, h: bodyBot - bodyTop - .4 };
+          f.yHandle = Math.min(Math.max(floor - 105, f.y + 20), f.y + f.h - 20);
+          const hg = k === 2 ? (j === 0 ? 'L' : 'R') : (gi % 2 === 0 ? 'L' : 'R');
+          s += front(f, P) + hingeLines(f, hg, lc) + handle(d.handle, f, 'doorTall', hg, P);
+        }
+        gi++; cx += w;
+      });
+    } else {
+      const p = Math.max(2, Math.round(W / 110)), pw = W / p;
+      s += R(ml, bodyTop, W, 1.2, '#999') + R(ml, bodyBot - 1.2, W, 1.2, '#999');
+      for (let i = 0; i < p; i++) {
+        const f = { x: ml + i * pw - (i ? 1.5 : 0), y: bodyTop + 1.4, w: pw + (i && i < p - 1 ? 3 : 1.5), h: bodyBot - bodyTop - 2.8 };
+        s += front(f, P);
+        if (i % 2) s += R(f.x, f.y, f.w, f.h, '#000', 'opacity=".07"');
+        const hx = i === 0 ? f.x + f.w - 4 : f.x + 2.6;
+        s += R(hx, f.y + f.h * .35, 1.4, f.h * .3, P.handle, 'rx=".7" opacity=".8"');
+      }
+    }
+    if (d.top) {
+      cx = ml;
+      d.cw.forEach((w, c) => {
+        const f = { x: cx + .2, y: mt + .2, w: w - .4, h: d.th - .4 }, hg = c % 2 === 0 ? 'L' : 'R';
+        s += front(f, P, subStyle()) + hingeLines(f, hg, lc) + handle(d.handle === 'gola' ? 'gola' : d.handle, f, 'doorUpper', hg, P);
+        cx += w;
+      });
+    }
+  }
+  // dims
+  cx = ml;
+  d.cw.forEach(w => { s += T(cx + w / 2, mt - fs * .55, fmt(w), fs * .75, 'fill="#5e574d"'); s += `<line x1="${cx}" y1="${mt - fs * 1.3}" x2="${cx}" y2="${mt - fs * .2}" stroke="#c9c1b4" stroke-width=".3"/>`; cx += w; });
+  s += `<line x1="${cx}" y1="${mt - fs * 1.3}" x2="${cx}" y2="${mt - fs * .2}" stroke="#c9c1b4" stroke-width=".3"/>`;
+  s += hDim(ml, ml + W, mt - fs * 2.1, fs) + T(ml + W / 2, mt - fs * 2.5, fmt(W) + ' سم', fs * .9, 'font-weight="700" fill="#3b352d"');
+  s += `<line x1="${ml - 4}" y1="${floor}" x2="${ml + W + 4}" y2="${floor}" stroke="#777" stroke-width=".6"/>`;
+  const xr = ml + W + fs * 1.2;
+  if (d.top) { s += vDim(xr, mt, bodyTop, fs, fmt(d.th)); s += vDim(xr, bodyTop, floor, fs, fmt(H - d.th)); s += vDim(xr + fs * 3, mt, floor, fs, fmt(H)); }
+  else s += vDim(xr, mt, floor, fs, fmt(H));
+  return { svg: svgWrap(VW + (d.top ? fs * 3 : 0), VH, s), stats };
+}
+function dSummary(d) {
+  const { stats } = drawDressing(d, 'in');
+  let rows = '';
+  stats.forEach((c, i) => {
+    const parts = [];
+    if (c.rails) parts.push(`${c.rails} ماسورة تعليق`);
+    if (c.shelves) parts.push(`${c.shelves} رف`);
+    if (c.drawers.length) parts.push(`${c.drawers.length} درج`);
+    if (c.shoe) parts.push(`${c.shoe} رف جزم مايل`);
+    rows += `<tr><td>عمود ${i + 1}</td><td class="n">${fmt(d.cw[i])}</td><td>${PN[c.p]}</td><td>${parts.join('، ')}</td></tr>`;
+  });
+  const cut = new Map(); const add = (k, w, h) => { const key = k + '|' + fmt(w) + '|' + fmt(h); cut.set(key, (cut.get(key) || 0) + 1); };
+  stats.forEach(c => c.drawers.forEach(([w, h]) => add('وش درج', w, h)));
+  stats.forEach(c => { if (c.rails) add('ماسورة تعليق (طول)', c.w, 0); });
+  const bodyH = d.H - 8 - d.th;
+  if (d.door === 'hinged') d.cw.forEach(w => { const k = w > 65 ? 2 : 1; for (let j = 0; j < k; j++) add('ضلفة', w / k, bodyH); });
+  if (d.door === 'sliding') { const p = Math.max(2, Math.round(d.W / 110)); for (let i = 0; i < p; i++) add('ضلفة جرار', d.W / p + 3, bodyH - 3); }
+  if (d.top && d.door !== 'open') d.cw.forEach(w => add('ضلفة سندرة', w, d.th));
+  let crow = '';
+  [...cut.entries()].forEach(([k, c]) => { const [n, w, h] = k.split('|'); crow += `<tr><td>${n}</td><td class="n">${h === '0' ? w : w + ' × ' + h}</td><td class="n">${c}</td></tr>`; });
+  const notes = [...d.notes]; if (d.dnote) notes.push(d.dnote);
+  notes.push(`العمق: ${fmt(d.D)} سم — وزرة 8 سم تحت`);
+  notes.push('المقاسات صافي قبل خصم الفواصل وسُمك الخشب');
+  return `<table><tr><th>العمود</th><th>العرض</th><th>التقسيم</th><th>المحتوى</th></tr>${rows}</table>
+    <table><tr><th>القطعة</th><th>المقاس سم</th><th>العدد</th></tr>${crow}</table>
+    <table><tr><th>اللون</th><td>${d.P.name}</td></tr><tr><th>المقابض</th><td>${d.door === 'open' ? '—' : HANDLES[d.handle]}</td></tr><tr><th>الأبواب</th><td>${{ hinged: 'ضلف مفصلي', sliding: 'جرار', open: 'مفتوح' }[d.door]}</td></tr></table>
+    <ul class="notes">${notes.map(n => `<li>${n}</li>`).join('')}</ul>`;
+}
+
+/* =====================================================
+   VIEWER (shared)
+   ===================================================== */
+const V = { k: { list: [], i: 0, view: 'in' }, d: { list: [], i: 0, view: 'in' } };
+const MSGS = ['بحلل المقاسات...', 'بوزّع الضلف والأدراج...', 'بجرّب ترتيبات مختلفة...', 'بجهّز الاختيارات...'];
+function runViewer(kind, list) {
+  const box = $('#' + kind + 'Res'); V[kind] = { list, i: 0, view: 'in' };
+  box.innerHTML = `<div class="card loader"><div class="spin"></div><div id="${kind}Msg">${MSGS[0]}</div></div>`;
+  box.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  let m = 0; const iv = setInterval(() => { m++; const el = $('#' + kind + 'Msg'); if (el && m < MSGS.length) el.textContent = MSGS[m]; }, 330);
+  setTimeout(() => { clearInterval(iv); showDesign(kind); }, 1350);
+}
+function showDesign(kind) {
+  const st = V[kind], d = st.list[st.i], N = st.list.length, box = $('#' + kind + 'Res');
+  const svg = kind === 'k' ? (d.wrap ? drawWrapAll(d) : drawKitchen(d)) : drawDressing(d, st.view).svg;
+  const dots = N <= 60 ? st.list.map((_, j) => `<i class="${j === st.i ? 'on' : ''}"></i>`).join('') : '';
+  box.innerHTML = `<div class="card">
+    <div class="vhead"><b>تصميم ${st.i + 1} من ${N}</b><span class="dots">${dots}</span></div>
+    <div class="tags">${lab(d).map(t => `<span>${t}</span>`).join('')}</div>
+    ${kind === 'd' && d.door !== 'open' ? `<div class="seg"><button data-v="in" class="${st.view === 'in' ? 'on' : ''}">من جوه</button><button data-v="out" class="${st.view === 'out' ? 'on' : ''}">من بره</button></div>` : ''}
+    <div class="svgbox">${svg}</div>
+    ${optsHTML(d)}
+    <div class="vnav">
+      <button class="btn" data-act="prev" ${st.i === 0 ? 'disabled style="opacity:.4"' : ''}>▶ السابق</button>
+      <button class="btn primary" data-act="choose">✓ اختار ده</button>
+      <button class="btn" data-act="next" ${st.i === N - 1 ? 'disabled style="opacity:.4"' : ''}>التالي ◀</button>
+    </div></div>`;
+  box.querySelectorAll('[data-v]').forEach(b => b.onclick = () => { st.view = b.dataset.v; showDesign(kind); });
+  box.querySelector('[data-act=prev]').onclick = () => { if (st.i > 0) { st.i--; showDesign(kind); } };
+  box.querySelector('[data-act=next]').onclick = () => { if (st.i < N - 1) { st.i++; showDesign(kind); } };
+  box.querySelector('[data-act=choose]').onclick = () => showChosen(kind);
+  bindOpts(box, kind, d, () => showDesign(kind));
+  const sb = box.querySelector('.svgbox'); let sx = null;
+  sb.addEventListener('touchstart', e => sx = e.touches[0].clientX, { passive: true });
+  sb.addEventListener('touchend', e => {
+    if (sx == null) return; const dx = e.changedTouches[0].clientX - sx; sx = null;
+    if (dx < -45 && st.i < N - 1) { st.i++; showDesign(kind); }
+    else if (dx > 45 && st.i > 0) { st.i--; showDesign(kind); }
+  });
+}
+function optsHTML(d) {
+  return `<div class="opts">
+    <div class="olbl">اللون: <b>${d.P.name}</b></div>
+    <div class="sw">${PALETTES.map((p, j) => `<button class="swb ${p === d.P ? 'on' : ''}" data-p="${j}" title="${p.name}" style="background:linear-gradient(135deg,${p.front} 62%,${p.counter} 62%)"></button>`).join('')}</div>
+    <div class="olbl">المقابض: <b>${HANDLES[d.handle]}</b></div>
+    <div class="hs">${HKEYS.map(h => `<button class="hb ${h === d.handle ? 'on' : ''}" data-h="${h}">${HSHORT[h]}</button>`).join('')}</div>
+    <button class="btn allb" data-act="all">🎨 طبّق اللون والمقابض دول على كل التصميمات</button>
+  </div>`;
+}
+function bindOpts(box, kind, d, rerender) {
+  box.querySelectorAll('[data-p]').forEach(b => b.onclick = () => { d.P = PALETTES[+b.dataset.p]; rerender(); });
+  box.querySelectorAll('[data-h]').forEach(b => b.onclick = () => { d.handle = b.dataset.h; rerender(); });
+  box.querySelector('[data-act=all]').onclick = e => {
+    V[kind].list.forEach(x => { x.P = d.P; x.handle = d.handle; });
+    e.target.textContent = '✓ اتطبّق على كل التصميمات';
+  };
+}
+function showChosen(kind) {
+  const st = V[kind], d = st.list[st.i], box = $('#' + kind + 'Res');
+  let pics;
+  if (kind === 'k') pics = `<div class="svgbox">${d.wrap ? drawWrapAll(d) : drawKitchen(d)}</div>`;
+  else if (d.door === 'open') pics = `<div class="svgbox">${drawDressing(d, 'in').svg}</div>`;
+  else pics = `<div class="two"><div><div class="cap">من جوه</div><div class="svgbox">${drawDressing(d, 'in').svg}</div></div><div><div class="cap">من بره</div><div class="svgbox">${drawDressing(d, 'out').svg}</div></div></div>`;
+  box.innerHTML = `<div class="card">
+    <div class="chosen-h">✓ التصميم المختار (${st.i + 1})</div>
+    <div class="tags">${lab(d).map(t => `<span>${t}</span>`).join('')}</div>
+    ${pics}
+    ${optsHTML(d)}
+    ${kind === 'k' ? (d.wrap ? wSummary(d) : kSummary(d)) : dSummary(d)}
+    <div class="acts"><button class="btn" data-act="back">↩ رجوع للتصميمات</button><button class="btn primary" data-act="print">🖨 طباعة</button></div>
+  </div>`;
+  box.querySelector('[data-act=back]').onclick = () => showDesign(kind);
+  box.querySelector('[data-act=print]').onclick = () => window.print();
+  bindOpts(box, kind, d, () => showChosen(kind));
+  box.scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+</script>
+</body>
+</html>
